@@ -17,16 +17,40 @@ void Manager::printHeader() // banner
 void Manager::printMenu() // prints the menu of all possible options
 {
 	cout << "====== Smart Campus Navigation and Facility Analytics System ======" << endl;
-    cout << "1.  View all facilities" << endl;
-    cout << "2.  Search facility by ID" << endl;
-    cout << "3.  View campus graph" << endl;
-    cout << "4.  Display graph counts and degrees" << endl;
-    cout << "5.  Find reachable buildings (BFS)" << endl;
-    cout << "6.  Add department" << endl;
-    cout << "7.  Search department" << endl;
-    cout << "8.  Display department hierarchy" << endl;
-    cout << "9.  Run preorder traversal" << endl;
-    cout << "10. Exit" << endl;
+	cout << "1.  View all facilities" << endl;
+	cout << "2.  Search facility by ID" << endl;
+
+	cout << "3.  Search facility by name" << endl;
+	cout << "4.  Search facility by category" << endl;
+
+	// cout << "5.  View campus graph" << endl;
+	// cout << "6.  Display graph counts and degrees" << endl;
+	// cout << "7.  Find reachable buildings (BFS)" << endl;
+	// cout << "8.  Find shortest path (BFS)" << endl;
+	// cout << "9.  Add department" << endl;
+	// cout << "10. Search department" << endl;
+	// cout << "11. Display department hierarchy*" << endl;
+	// cout << "12. Preorder traversal**" << endl;
+	// cout << "13. Postorder traversal" << endl;
+	// cout << "14. Level-order traversal" << endl;
+	// cout << "15. Department statistics" << endl;
+
+	cout << "16. Facility category report" << endl; // FIXME
+
+	// cout << "17. Graph connectivity report" << endl;
+	cout << "18. Exit" << endl;
+
+    // cout << "1.  View all facilities" << endl;
+    // cout << "2.  Search facility by ID" << endl;
+    // cout << "3.  View campus graph" << endl;
+    // cout << "4.  Display graph counts and degrees" << endl;
+    // cout << "5.  Find reachable buildings (BFS)" << endl;
+    // cout << "6.  Add department" << endl;
+    // cout << "7.  Search department" << endl;
+    // cout << "8.  Display department hierarchy" << endl;
+    // cout << "9.  Run preorder traversal" << endl;
+    // cout << "10. Exit" << endl;
+
     cout << endl;
     cout<<"Enter Choice: ";
 }
@@ -148,6 +172,52 @@ bool Manager::isFacilityIDValid(string &FacilityID)
 }
 
 
+bool Manager::isFacilityNameValid(string &FacilityName)
+{
+	if (FacilityName.empty())
+	{
+		return false;
+	}
+
+	FacilityName = trim(FacilityName);
+
+	char s;
+	for (int i = 0; i < (int) FacilityName.length(); i++)
+	{
+		s = FacilityName[i];
+		if (!isdigit(s) && !isalpha(s) && !isspace(s))
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
+bool Manager::isFacilityCategoryValid(string &Category)
+{
+	if (Category.empty())
+	{
+		return false;
+	}
+
+	Category = trim(Category);
+
+	char s;
+	for (int i = 0; i < (int) Category.length(); i++)
+	{
+		s = Category[i];
+		if (!isalpha(s) && !isspace(s))
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
 bool Manager::isBuildingNameValid(string BuildingName)
 {
 	char s;
@@ -199,6 +269,8 @@ void Manager::loadBuildingsFromFile(string fileName)
 			lineNumber++;
 			continue;
 		}
+
+		buildingName = trim(buildingName);
 
 		// skip comments
 		if (buildingName[0] == '#')
@@ -285,6 +357,8 @@ void Manager::loadFacilitiesFromFile(string fileName)
 			continue;
 		}
 
+		line = trim(line);
+
 		// skip comments
 		if (line[0] == '#')
 		{
@@ -333,7 +407,7 @@ void Manager::loadFacilitiesFromFile(string fileName)
 
 		if (map.isDuplicate(FacilityID))
 		{
-			cout << "File name: \"facilities.txt\", Line number: "<< lineNumber<< ", Reason: duplicate is rejected." << endl;
+			cout << "File name: \"facilities.txt\", Line number: "<< lineNumber<< ", Reason: duplicate is rejected." << endl; // duplicate by Facility ID
 			lineNumber++;
 			rejected++;
 			continue;
@@ -345,6 +419,8 @@ void Manager::loadFacilitiesFromFile(string fileName)
 		map.insertItem(facility);
 		accepted++;
 		lineNumber++;
+
+		map.insertToCategories(Category);
 	}
 	
 	if (map.getSize() == 0)
@@ -370,7 +446,7 @@ void Manager::viewFacilities()
 }
 
 
-void Manager::searchFacility()
+void Manager::searchFacilityByID()
 {
 	string facilityID;
 	cout << "Facility ID: ";
@@ -391,5 +467,50 @@ void Manager::searchFacility()
 		cout << "Same result as " << facilityID << " (input normalized to uppercase)" << endl;
 	}
 
-	map.searchItem(facilityID);
+	map.searchItemByID(facilityID);
+}
+
+
+void Manager::searchFacilityByName()
+{
+	string facilityName;
+	cout << "Facility name: ";
+	getline(cin, facilityName);
+
+	facilityName = trim(facilityName);
+
+	if (!isFacilityNameValid(facilityName))
+	{
+		cout << "Invalid format." << endl;
+		cout << endl;
+		return;
+	}
+
+	map.searchItemByName(facilityName);
+}
+
+
+void Manager::searchFacilityByCategory()
+{
+	string facilityCategory;
+	cout << "Facility category: ";
+	getline(cin, facilityCategory);
+
+	facilityCategory = trim(facilityCategory);
+
+	if (!isFacilityNameValid(facilityCategory))
+	{
+		cout << "Invalid format." << endl;
+		cout << endl;
+		return;
+	}
+
+	map.searchItemByCategory(facilityCategory);
+}
+
+
+// Category Report
+void Manager::report()
+{
+	map.categoryReport();
 }
