@@ -69,7 +69,7 @@ void HashTable::viewAllFacilities() // uses vector of keys to print all data in 
 			if (iter->getFacilityID() == IDs.at(i))
 			{
 				cout << iter->getFacilityID() << " | " << iter->getFacilityName() << " | " << iter->getBuildingName() << " | " << iter->getCategory() << endl;
-				facs.push_back(*iter);
+				//facs.push_back(*iter);
 			}
 		}
 	}
