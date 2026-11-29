@@ -38,30 +38,41 @@ int main()
                     manager.viewFacilities();
                     break;
                 case 2:
-                    manager.searchFacility();
+                    manager.searchFacilityByID();
                     break;
                 case 3:
-                    graph.viewBuildingsandConnection();
+                    manager.searchFacilityByName();
                     break;
                 case 4:
-                    graph.generateGraphStats();
+                    manager.searchFacilityByCategory();
                     break;
-                case 5:
-                    graph.bfs();
+
+                // case 3:
+                //     graph.viewBuildingsandConnection();
+                //     break;
+                // case 4:
+                //     graph.generateGraphStats();
+                //     break;
+                // case 5:
+                //     graph.bfs();
+                //     break;
+				// case 6:
+				// 	department.addDepartment();
+				// 	break;
+				// case 7:
+				// 	department.searchDepartment();
+				// 	break;
+				// case 8:
+				// 	department.displayHierarchy();
+				// 	break;
+				// case 9:
+				// 	department.preorderTraversal();
+				// 	break;
+                case 16:
+                    manager.report();
                     break;
-				case 6:
-					department.addDepartment();
-					break;
-				case 7:
-					department.searchDepartment();
-					break;
-				case 8:
-					department.displayHierarchy();
-					break;
-				case 9:
-					department.preorderTraversal();
-					break;
-                case 10:
+
+                case 18:
                     cout << "Thank you for using \"Smart Campus Navigation and Facility Analytics System\"!" << endl;
                     return 0;
                 default:

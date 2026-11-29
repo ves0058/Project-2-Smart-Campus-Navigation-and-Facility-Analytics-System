@@ -1,5 +1,5 @@
-project2Milestone.exe: Facility.o HashTable.o Manager.o campusgraph.o DepartmentTree.o Main.o 
-	g++ Facility.o HashTable.o Manager.o campusgraph.o DepartmentTree.o Main.o -o project2Milestone.exe
+project2Final.exe: Facility.o HashTable.o Manager.o campusgraph.o DepartmentTree.o Main.o 
+	g++ Facility.o HashTable.o Manager.o campusgraph.o DepartmentTree.o Main.o -o project2Final.exe
 Facility.o: src/Facility.cpp include/Facility.h
 	g++ -Wall -Iinclude -c src/Facility.cpp
 HashTable.o: src/HashTable.cpp include/HashTable.h include/Facility.h
@@ -13,4 +13,4 @@ DepartmentTree.o: src/DepartmentTree.cpp include/DepartmentTree.h
 Main.o: src/Main.cpp include/Manager.h include/Facility.h include/HashTable.h include/campusgraph.h include/DepartmentTree.h
 	g++ -Wall -Iinclude -c src/Main.cpp
 clean:
-	rm *.o project2Milestone.exe
+	rm *.o project2Final.exe

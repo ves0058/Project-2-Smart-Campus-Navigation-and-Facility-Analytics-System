@@ -29,13 +29,20 @@ class Manager
 		// validation and error-handling
 		bool isBuildingNameValid(string BuildingName);
 		bool isFacilityIDValid(string &FacilityID); // will change "f"->"F"
+		bool isFacilityNameValid(string &FacilityName);
+		bool isFacilityCategoryValid(string &Category);
 		bool isBuildingNameUnique(string buildingName); // pass by reference - does not change the values
 		bool equalsIgnoreCase(string s1, string s2);
 		bool doesBuildingNameExist(string BuildingName);
 
 		// hash table use
 		void viewFacilities();
-		void searchFacility();
+		void searchFacilityByID();
+		void searchFacilityByName();
+		void searchFacilityByCategory();
+
+		// Category Report
+		void report();
 };
 
 

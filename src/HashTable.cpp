@@ -1,10 +1,5 @@
 #include "HashTable.h"
 
-HashTable::HashTable()
-{
-    facilities.resize(101);
-}
-
 
 bool HashTable::equalsIgnoreCase(string s1, string s2)
 {
@@ -74,6 +69,7 @@ void HashTable::viewAllFacilities() // uses vector of keys to print all data in 
 			if (iter->getFacilityID() == IDs.at(i))
 			{
 				cout << iter->getFacilityID() << " | " << iter->getFacilityName() << " | " << iter->getBuildingName() << " | " << iter->getCategory() << endl;
+				facs.push_back(*iter);
 			}
 		}
 	}
@@ -99,8 +95,8 @@ bool HashTable::isDuplicate(string FacilityID)
 	return false;
 }
 
-// searching
-void HashTable::searchItem(string FacilityID)
+// searching by ID
+void HashTable::searchItemByID(string FacilityID)
 {
 	int index = hash(FacilityID);
 
@@ -121,6 +117,60 @@ void HashTable::searchItem(string FacilityID)
 }
 
 
+void HashTable::searchItemByName(string FacilityName)
+{
+	int matchCounter = 0;
+
+	vector<Facility>::iterator iter;
+	for (iter = facs.begin(); iter != facs.end(); iter++)
+	{
+		if (equalsIgnoreCase(iter->getFacilityName(), FacilityName))
+		{
+			cout << iter->getFacilityID() << " | " << iter->getFacilityName() << " | " << iter->getBuildingName() << " | " << iter->getCategory() << endl;
+			matchCounter++;
+		}
+	}
+
+	if (matchCounter == 0)
+	{
+		cout << "Not found." << endl;
+		cout << endl;
+		return;
+	}
+
+	cout << endl;
+	cout << "Mathces: " << matchCounter << endl;
+	cout << endl;
+}
+
+
+void HashTable::searchItemByCategory(string Category)
+{
+	int matchCounter = 0;
+
+	vector<Facility>::iterator iter;
+	for (iter = facs.begin(); iter != facs.end(); iter++)
+	{
+		if (equalsIgnoreCase(iter->getCategory(), Category))
+		{
+			cout << iter->getFacilityID() << " | " << iter->getFacilityName() << " | " << iter->getBuildingName() << " | " << iter->getCategory() << endl;
+			matchCounter++;
+		}
+	}
+
+	if (matchCounter == 0)
+	{
+		cout << "Not found." << endl;
+		cout << endl;
+		return;
+	}
+
+	cout << endl;
+	cout << "Mathces: " << matchCounter << endl;
+	cout << endl;
+}
+
+
 // insertion: use "Separate Chaining" technique to resolve collision problems
 void HashTable::insertItem(Facility facility)
 {
@@ -134,6 +184,8 @@ void HashTable::insertItem(Facility facility)
 	facilities.at(index).push_back(facility);
 
 	DSA_size++; // increase the counter of inserted elements
+
+	facs.push_back(facility);
 }
 
 
@@ -197,4 +249,66 @@ int HashTable::hash(string FacilityID)
 	int index = Hash % capacity; // modulo: 101 (size of array is a prime number)
 
 	return index;
+}
+
+
+// helper-function
+bool HashTable::doesCategoryExist(string Category)
+{
+	vector<string>::iterator iter;
+	for (iter = categories.begin(); iter != categories.end(); iter++)
+	{
+		if (equalsIgnoreCase(*iter, Category))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
+void HashTable::insertToCategories(string Category)
+{
+	if (!doesCategoryExist(Category))
+	{
+		categories.push_back(Category);
+	}
+}
+
+
+void HashTable::categoryReport()
+{
+	if (DSA_size == 0)
+	{
+		cout << "No facilities are available." << endl;
+		cout << "Total: 0." << endl;
+		cout << endl;
+		return;
+	}
+
+	int total = DSA_size;
+	double part = 100 / DSA_size;
+
+	vector<string>::iterator iter;
+	vector<Facility>::iterator it;
+
+	cout << left << setw(24) << "Category" << setw(8) << "Count" << "Percentage" << endl;
+	cout << string(42, '_') << endl;
+	for (iter = categories.begin(); iter != categories.end(); iter++)
+	{
+		int matchCounter = 0;
+		for (it = facs.begin(); it != facs.end(); it++)
+		{
+			if (equalsIgnoreCase(*iter, it->getCategory()))
+			{
+				matchCounter++;
+			}
+		}
+		cout << left << setw(24) << *iter << setw(8) << matchCounter << fixed << setprecision(1) << matchCounter*part << "%" << endl;
+	}
+
+	cout << string(42, '_') << endl;
+	cout << left << setw(24) << "Total " << setw(7) << total << " 100.0%" << endl;
+	cout << endl;
 }

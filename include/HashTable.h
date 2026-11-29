@@ -5,6 +5,7 @@
 #include "Facility.h"
 #include <string>
 #include <vector>
+#include <iomanip>
 using namespace std;
 
 
@@ -12,8 +13,7 @@ class HashTable
 {
 	private:
 		// dynamic-array: initial capacity is set in constructor parameter
-		vector<vector<Facility> > facilities;
-		// use prime number as a capacity to distribute the elements evenly
+		vector<vector<Facility>> facilities{101}; // use prime number 101 as a capacity to distribute the elements evenly
 		
 		int DSA_size = 0; // number of facilities in hash table
 
@@ -21,9 +21,12 @@ class HashTable
 
 		vector<int> keys; // keys in input order: orderbucket indices
 		vector<string> IDs; // IDs in input order: facility IDs
+
+		vector<Facility> facs; // all faclities stored in file order
+
+		vector<string> categories;
 	public:
 		// functions/methods
-		HashTable();
 		bool equalsIgnoreCase(string s1, string s2);
 		int getNumberOfCollisions();
 		int getCapacity();
@@ -32,13 +35,23 @@ class HashTable
 		bool isDuplicate(string FacilityID);
 		void countCollisions(string FacilityID);
 
-		// 3 main methods of a Hash Table
-		void searchItem(string FacilityID);
+		// 3 main methods of a Hash Table: search, delete, and insert
+		void searchItemByID(string FacilityID);
+		void searchItemByName(string FacilityName);
+		void searchItemByCategory(string Category);
+
 		void insertItem(Facility facility);
 		void deleteItem(string FacilityID);
 		
 		// hash-function: Multiplicative String Hash Function (DJB2)
 		int hash(string FacilityID);
+
+		// helper-function
+		bool doesCategoryExist(string Category);
+		void insertToCategories(string Category);
+
+		// Category report
+		void categoryReport();
 };
 
 
