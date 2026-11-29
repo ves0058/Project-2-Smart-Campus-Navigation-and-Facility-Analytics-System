@@ -4,14 +4,13 @@
 
 int main(int argc, char *argv[])
 {
-
-    string loadgraphbuildings =  "/buildings.txt";
-    string loadgraphconnections = "/connections.txt";
-    string BuildingsFile = "/buildings.txt";
-    string FacilitiesFile = "/facilities.txt";
-    string DepartmentsFile = "/departments.txt";
     string dataDir = "data";
-
+    string loadgraphbuildings = dataDir + "/buildings.txt";
+    string loadgraphconnections = dataDir + "/connections.txt";
+    string BuildingsFile = dataDir + "/buildings.txt";
+    string FacilitiesFile = dataDir + "/facilities.txt";
+    string DepartmentsFile = dataDir + "/departments.txt";
+    
 
     if (argc > 1)
     {
@@ -34,9 +33,11 @@ int main(int argc, char *argv[])
 
     
 
-    department.loadFromFile(dataDir);
+    department.loadFromFile(DepartmentsFile);
+    
     graph.loadBuildings(loadgraphbuildings);
     graph.loadConnections(loadgraphconnections);
+
     manager.loadBuildingsFromFile(BuildingsFile);
     manager.loadFacilitiesFromFile(FacilitiesFile);
 

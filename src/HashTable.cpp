@@ -139,7 +139,7 @@ void HashTable::searchItemByName(string FacilityName)
 	}
 
 	cout << endl;
-	cout << "Mathces: " << matchCounter << endl;
+	cout << "Matches: " << matchCounter << endl;
 	cout << endl;
 }
 
@@ -166,7 +166,7 @@ void HashTable::searchItemByCategory(string Category)
 	}
 
 	cout << endl;
-	cout << "Mathces: " << matchCounter << endl;
+	cout << "Matches: " << matchCounter << endl;
 	cout << endl;
 }
 
