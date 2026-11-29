@@ -29,7 +29,7 @@ public:
     void preorderTraversal(); // Displays the departments using preorder traversal
 
     void postorderTraversal(); // Displays postorder traversal
-    void levelOrderTraversal(); // Displays level order traversal
+    void levelorderTraversal(); // Displays level order traversal
     void departmentStatistics(); // Displays department statistics
 };
 
