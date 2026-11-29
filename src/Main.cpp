@@ -24,11 +24,11 @@ int main(int argc, char *argv[])
     string FacilitiesFile = dataDir + "/facilities.txt";
 
     department.loadFromFile(dataDir);
-
-    graph.loadBuildings(loadgraphbuildings);
-    graph.loadConnections(loadgraphconnections);
-
     manager.loadBuildingsFromFile(BuildingsFile);
+    graph.loadBuildings(loadgraphbuildings);
+    cout << endl;
+    graph.loadConnections(loadgraphconnections);
+    cout << endl;
     manager.loadFacilitiesFromFile(FacilitiesFile);
 
     manager.printHeader();
