@@ -77,3 +77,11 @@ Description:
 -> Ensured that there were ways to check for invalid or missing department names;
 -> Tested both files using a test program to verify that loading, searching, insertion, hierarchy display, and traversal worked correctly;
 -> Developed my module on my own branch "DepartmentTree_VicScorgie", where most of my commits are located;
+-> Added the postorder traversal using two stacks to visit child departments before their parents; 
+-> Added the level-order traversal using a queue to visit departments one level at a time;
+-> Created a function that displays the department statistics and shows the total number of departments, number of leaf departments, and tree height;
+-> Added isEmpty() to check whether the department tree contains a root node;
+-> Implemented an iterative destructor to visit and delete dynamically allocated department nodes;
+-> Tested the department tree functionality, including file loading, insertion, searching, hierarchy display, traversals, and department statistics;
+-> Updated README.txt to document the project features, data structures, files, and compilation instructions;
+-> Updated my section of design_document.txt to describe the tree structure, implemented functions, time complexity, space complexity, and design justification;
