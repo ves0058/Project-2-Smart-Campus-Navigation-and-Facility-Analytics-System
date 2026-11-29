@@ -96,19 +96,19 @@ _______________________
         Member 2
 _______________________
 
-
 Name: Arumit Kumar
 
 Description:
-CampusGraph: represents the campus buildings and the walkways connecting them. It loads building and connection information from input files, displays the graph, calculates graph statistics, and performs BFS to determine which buildings are reachable from a starting building.
+
+CampusGraph: Represents the campus buildings and the walkways connecting them. It loads building and connection information from input files, displays the graph, calculates graph statistics, and uses graph traversal algorithms to analyze campus connectivity and find shortest paths between buildings.
 
 Graph Data Structures:
 
-1. `vector<string> names`
+1. vector<string> names
    - Stores the names of all campus buildings.
    - Each building is assigned an index based on its position in the vector.
 
-2. `vector<vector<int>> adjList`
+2. vector<vector<int> > adjList
    - Stores the connections between buildings using their integer indexes.
    - Each inner vector contains the indexes of buildings directly connected to that building.
 
@@ -151,14 +151,33 @@ The BFS algorithm works as follows:
 
 The algorithm also handles isolated buildings and invalid starting building names.
 
+Shortest Path:
+
+The project uses BFS to find the shortest path between two selected buildings.
+
+The shortestPath() function:
+- Accepts a starting building and a destination building.
+- Checks whether both buildings exist in the graph.
+- Uses BFS to explore connected buildings.
+- Tracks visited buildings and their previous nodes to reconstruct the path.
+- Displays the shortest route between the selected buildings or reports when no path exists.
+
+Since the graph is unweighted, BFS guarantees the shortest path in terms of the number of connections.
+
+Connectivity Report:
+
+The connectivityReport() function analyzes the connectivity of the campus graph.
+
+It uses graph traversal to identify which buildings are reachable from one another and reports information about the graph's connectivity, including disconnected buildings or components.
+
 Other Implemented Graph Operations:
 
-- `loadBuildings()`: Loads building names from the input file and rejects duplicate building names.
-- `loadConnections()`: Loads connections and rejects malformed records, unknown buildings, self-connections, and duplicate or reversed connections.
-- `findNode()`: Searches for a building using case-insensitive name comparison.
-- `addEdge()`: Adds an undirected connection between two buildings.
-- `viewBuildingsandConnection()`: Displays buildings and their neighboring buildings.
-- `generateGraphStats()`: Displays the total number of buildings, total connections, and degree of each building.
+- loadBuildings(): Loads building names from the input file and rejects duplicate building names.
+- loadConnections(): Loads connections and rejects malformed records, unknown buildings, self-connections, and duplicate or reversed connections.
+- findNode(): Searches for a building using case-insensitive name comparison.
+- addEdge(): Adds an undirected connection between two buildings.
+- viewBuildingsandConnection(): Displays buildings and their neighboring buildings.
+- generateGraphStats(): Displays the total number of buildings, total connections, and degree of each building.
 
 Time Complexity:
 
@@ -168,23 +187,27 @@ Let:
 
 Main Operations:
 
-- `findNode()`: O(V)
-- `getOrAddNode()`: O(V)
-- `addEdge()`: O(V)
-- `loadBuildings()`: O(V²), because each new building is checked against previously loaded buildings to detect duplicates.
-- `loadConnections()`: O(E × V) in the worst case, because building names are searched for each connection.
-- `viewBuildingsandConnection()`: O(V + E), because the program visits every building and its adjacency list.
-- `generateGraphStats()`: O(V + E), because it calculates the total connections by examining the adjacency lists.
+- findNode(): O(V)
+- getOrAddNode(): O(V)
+- addEdge(): O(V)
+- loadBuildings(): O(V²), because each new building is checked against previously loaded buildings to detect duplicates.
+- loadConnections(): O(E × V) in the worst case, because building names are searched for each connection.
+- viewBuildingsandConnection(): O(V + E), because the program visits every building and its adjacency list.
+- generateGraphStats(): O(V + E), because it calculates the total connections by examining the adjacency lists.
 
-BFS Time Complexity:
-- O(V + E), because BFS visits each reachable building and examines its connections.
+Graph Algorithm Time Complexity:
+
+- BFS: O(V + E), because BFS visits each reachable building and examines its connections.
+- shortestPath(): O(V + E), because it uses BFS to find the shortest route and reconstructs the path.
+- connectivityReport(): O(V + E), assuming it traverses the graph to identify connected components.
 
 Graph Space Complexity:
 
 - O(V + E), where V is the number of buildings and E is the number of connections.
-- The `names` vector stores V building names.
+- The names vector stores V building names.
 - The adjacency list stores 2E entries because every undirected connection is stored in both directions.
 - BFS requires O(V) additional space for the visited vector, distance vector, and queue.
+- Shortest path reconstruction requires O(V) additional space for tracking previous nodes and storing the resulting path.
 
 Design Justification:
 
@@ -192,10 +215,9 @@ An adjacency list was selected because it is memory-efficient for a campus graph
 
 Compared with an adjacency matrix, an adjacency list does not require storing a V × V matrix containing mostly empty connections.
 
-Using `vector<string>` allows the program to store readable building names, while `vector<vector<int>>` allows connections to be stored using integer indexes.
+Using vector<string> allows the program to store readable building names, while vector<vector<int> > allows connections to be stored using integer indexes.
 
-This design also makes it straightforward to add connections, display neighboring buildings, calculate graph statistics, and perform BFS.
-
+This design also makes it straightforward to add connections, display neighboring buildings, calculate graph statistics, determine building reachability, and find shortest paths between campus buildings.
 _______________________
         Member 3
 _______________________
