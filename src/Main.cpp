@@ -5,11 +5,11 @@
 int main(int argc, char *argv[])
 {
 
-    string loadgraphbuildings =   "/buildings.txt";
-    string loadgraphconnections =  "/connections.txt";
-    string BuildingsFile =  "/buildings.txt";
-    string FacilitiesFile =  "/facilities.txt";
-    string DepartmentsFile =  "/departments.txt";
+    string loadgraphbuildings =  "/buildings.txt";
+    string loadgraphconnections = "/connections.txt";
+    string BuildingsFile = "/buildings.txt";
+    string FacilitiesFile = "/facilities.txt";
+    string DepartmentsFile = "/departments.txt";
     string dataDir = "data";
 
 
@@ -20,12 +20,14 @@ int main(int argc, char *argv[])
         {
             dataDir.pop_back();
         }
-         loadgraphbuildings = dataDir + "/buildings.txt";
-         loadgraphconnections = dataDir + "/connections.txt";
-         BuildingsFile = dataDir + "/buildings.txt";
-         FacilitiesFile = dataDir + "/facilities.txt";
-         DepartmentsFile = dataDir + "/departments.txt";
+        
+        loadgraphbuildings = dataDir + "/buildings.txt";
+        loadgraphconnections = dataDir + "/connections.txt";
+        BuildingsFile = dataDir + "/buildings.txt";
+        FacilitiesFile = dataDir + "/facilities.txt";
+        DepartmentsFile = dataDir + "/departments.txt";
     }
+
     Manager manager;
     CampusGraph graph;
     DepartmentTree department;
