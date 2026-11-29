@@ -1,4 +1,3 @@
-
 #include "campusgraph.h"
 #include <fstream>
 #include <sstream>
@@ -48,7 +47,7 @@ void CampusGraph::loadBuildings(const string& filename){
 
         // Check if building already exists using normalName..
         bool duplicate = false;
-        for(size_t i = 0; i < names.size(); i++){
+        for(int i = 0; i < names.size(); i++){
             if(normalName(names[i]) == normalName(buildingName)){
                 duplicate = true;
                 break;
@@ -64,12 +63,12 @@ void CampusGraph::loadBuildings(const string& filename){
 
         // when everting is valid add the building to the vector! success!
         names.push_back(buildingName);
-        adjList.push_back(vector<int>());
+        adjList.push_back({});
         accepted++;
     }
     file.close();
 
-
+    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected" << endl;
 }
 
 
@@ -94,27 +93,18 @@ void CampusGraph::loadConnections(const string& filename){
         lineNum++;
         // trim whitespace and '\r' from the line
         int start = 0;
-        int end = line.size() - 1;// end of the line!
+        int end = line.size() -1;// end of the line!
 
         while(start < (int)line.size() && (isspace(line[start]) || line[start] == '\r')){
             start++;
         }
         while(end >= start && (isspace(line[end]) || line[end] == '\r')){
-            end--;
+            end --;
         }
 
-        // Empty line check
-        if(start > end){
-            continue;
+        if(start > end || line[start] == '#'){
+            continue;;
         }
-
-        // Comment line check
-        if(line[start] == '#'){
-            cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                 << ", Reason: comment line." << endl;
-            continue;
-        }
-
         string clearLine = "";
         for(int i = start; i <= end; i++){
             clearLine += line[i];
@@ -122,18 +112,18 @@ void CampusGraph::loadConnections(const string& filename){
 
         stringstream ss(clearLine);
 
-        string buildingA = "", buildingB = "", extra = "";
+     string buildingA = "", buildingB = "", extra = "";
 
         // Reading building by building separated by '|' pipe and checking for any extra fields!
         if(!getline(ss, buildingA, '|') || !getline(ss, buildingB, '|') || getline(ss, extra)){
-            cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                 << ", Reason: Malformed line." << endl;
+            cout << "Warning :: File : " << filename << " at line " << lineNum 
+                 << " -> Malformed line: \"" << clearLine << "\". Skipping line!" << endl;
             rejected++;
             continue;
         }
         //Cleaning building A
         int buildingAstart = 0;
-        int buildingAend = (int)buildingA.size() - 1;
+        int buildingAend = (int)buildingA.size() -1;
 
         //skipping leading spaces , tabls and '\r'
         while(buildingAstart < (int)buildingA.size()){
@@ -187,6 +177,9 @@ void CampusGraph::loadConnections(const string& filename){
             cleanB += buildingB[i];
         }
 
+
+
+
         //////
 
         // Find index of both buildings
@@ -200,14 +193,14 @@ void CampusGraph::loadConnections(const string& filename){
 
         if(u == -1 || v == -1){
             if(u == -1 && v != -1){
-                cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                     << ", Reason: Building " << cleanA << " does not exist in buildings list." << endl;
+                cout << "Warning :: File : " << filename << " at line " << lineNum 
+                     << " -> Building : " << cleanA << " does not exist in buildings list. Can't make connection!" << endl;
             } else if(u != -1 && v == -1){
-                cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                     << ", Reason: Building " << cleanB << " does not exist in buildings list." << endl;
+                cout << "Warning :: File : " << filename << " at line " << lineNum 
+                     << " -> Building : " << cleanB << " does not exist in buildings list. Can't make connection!" << endl;
             } else {
-                cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                     << ", Reason: Both " << cleanA << " and " << cleanB << " do not exist in buildings list." << endl;
+                cout << "Warning :: File : " << filename << " at line " << lineNum 
+                     << " -> Both " << cleanA << " and " << cleanB << " do not exist in buildings list. Can't make connection!" << endl;
             }
             rejected++;
             continue;
@@ -215,15 +208,15 @@ void CampusGraph::loadConnections(const string& filename){
 
         // Rejecting self connection here! 
         if(u == v){
-            cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                 << ", Reason: Building " << cleanA << " cannot connect to itself." << endl;
+            cout << "Warning :: File : " << filename << " at line " << lineNum 
+                 << " -> Building : " << cleanA << " cannot connect to itself. Can't make connection!" << endl;
             rejected++;
             continue;
         }
 
         // Rejecting Self loops and reverse conditions!
         bool alreadyConnected = false;
-        for(size_t i = 0; i < adjList[u].size(); i++){
+        for(int i = 0; i < adjList[u].size(); i++){
             if(adjList[u][i] == v){
                 alreadyConnected = true;
                 break;
@@ -231,8 +224,8 @@ void CampusGraph::loadConnections(const string& filename){
         }
 
         if(alreadyConnected){
-            cout << "File name: \"" << filename << "\", Line number: " << lineNum 
-                 << ", Reason: Connection between " << cleanA << " and " << cleanB << " already exists." << endl;
+            cout << "Warning :: File : " << filename << " at line " << lineNum 
+                 << " -> Connection between " << cleanA << " and " << cleanB << " already exists. can't add duplicates!" << endl;
             rejected++;
             continue;
         }
@@ -243,11 +236,13 @@ void CampusGraph::loadConnections(const string& filename){
         accepted++;
     }
     file.close();
-
-    // Letting the user know how many connections were accepted/rejected
+    //letting the user know how many buildings were accepted rejected! 
     cout << filename << ": " << accepted << " accepted, " << rejected << " rejected" << endl;
-    cout<<endl;
+
 }
+
+
+
 /*Here we would either get the index of the building or add a new building to the names vectord
 and keep up with the indexes for the integer vector that maps each building names with integer index.
 So basically the idead is to run the integer vector paraller to the buildings name vector
@@ -259,7 +254,7 @@ if the node alredy exist we don't create it again and if the node
 don't exist we can create it! */
 
 int CampusGraph::getOrAddNode(const string& name){
-    for(size_t i = 0; i < names.size(); i++){
+    for(int i =0; i<names.size(); i++){
         if(names[i] == name){
             return i;
         }
@@ -270,7 +265,8 @@ int CampusGraph::getOrAddNode(const string& name){
 
     /*Creating an extra spot for the future building index
      so both names and adjList vectors can run paraller*/ 
-    adjList.push_back(vector<int>());
+    adjList.push_back({});
+
     return newIdx;
 }
 
@@ -279,7 +275,7 @@ int CampusGraph::getOrAddNode(const string& name){
 //cheacking the names vector; invalid buildings will be disregarded!
 bool CampusGraph::isAvalidBuilding(const string& buildingName){
     bool isValid = false;
-    for(size_t i = 0; i < names.size(); i++){
+    for(int i=0; i<names.size(); i++){
         if(names[i] == buildingName){
             isValid = true;
         }
@@ -315,7 +311,7 @@ string CampusGraph::normalName(const string& name){
 
 //BFS healper function; to make sure that the node actually exist in the graph
 int CampusGraph::findNode(const string& nodeToFind) {
-    for(size_t i = 0; i < names.size(); i++) {
+    for(int i = 0; i < names.size(); i++) {
         if(normalName(names[i]) == normalName(nodeToFind)) {
             return i;
         }
@@ -341,7 +337,7 @@ void CampusGraph::addEdge(const string& uNodeName, const string& vNodeName){
 void CampusGraph::bfs(){
     cout << "Enter starting building name: ";
     string input;
-    //cin.ignore();
+    cin.ignore();
     getline(cin, input);
 
     // Trim leading whitespace, tabs, and returns
@@ -392,13 +388,10 @@ void CampusGraph::bfs(){
             //this is where it outputs the distance and name of the building
             cout << names[u] << " (distance " << distance[u] << ")" << endl;
 
-            for (size_t i = 0; i < adjList[u].size(); i++)
-            {
-                int v = adjList[u][i];
-
+            for (int v : adjList[u]) {
                 if (!status[v]) {
                     status[v] = true;
-                    distance[v] = distance[u] + 1;
+                    distance[v] = distance[u] +1 ;
                     que.push(v);
                 }
             }
@@ -406,11 +399,11 @@ void CampusGraph::bfs(){
         cout << "\n\n";
 
         int reachableCounter = 0;
-        for(size_t i = 0; i < status.size(); i++){
-        if(status[i] == true){
-        reachableCounter++;
-    }
-}
+        for(auto i: status){
+            if(i == true){
+                reachableCounter++;
+            }
+        }
         //output the rechability count  and the actual size of the names vector as an comparision
         cout << "Reachable: " << reachableCounter << " of " << names.size() << " buildings" << endl;
 }
@@ -429,7 +422,7 @@ void CampusGraph::viewBuildingsandConnection()const{
     }
 
     //outputting the connections
-    for (size_t i = 0; i < names.size(); i++)
+    for (int i = 0; i < names.size(); i++)
     {
 
         cout << names[i] << endl;
@@ -438,11 +431,10 @@ void CampusGraph::viewBuildingsandConnection()const{
         if(adjList[i].empty()){
             cout<<"\t\t--> (no connections)"<<endl;
         }
-        for (size_t j = 0; j < adjList[i].size(); j++)
-    {
-    int neighbor = adjList[i][j];
-    cout << "\t\t-->"<<names[neighbor] << endl;
-    }
+        for (int neighbor : adjList[i])
+        {
+            cout << "\t\t-->"<<names[neighbor] << endl;
+        }
     }
 }
 
@@ -454,7 +446,7 @@ void CampusGraph::generateGraphStats()const{
 
     int validConnection =0;
 
-    for(size_t i = 0; i < names.size(); i++){
+    for(int i =0; i < names.size(); i++){
             validConnection += adjList[i].size();
     }
     if(validConnection != 0){
@@ -468,8 +460,244 @@ void CampusGraph::generateGraphStats()const{
 
     cout<<"Buildings Degrees : \n\n";
 
-    for(size_t i = 0; i < names.size(); i++){
+    for(int i =0; i<names.size(); i++){
         cout<<names[i]<<" : "<<adjList[i].size()<<endl;
     }
     cout<<"\n\n";
+}
+
+
+
+
+
+//Final portion code!!!
+
+
+void CampusGraph::shortestPath(){
+
+
+    if(names.empty()){
+        cout << "This graph is currently emty, please load graph data and try again!" << endl;
+        return;
+    }
+
+    cout << "Enter starting building name --> ";
+    string startInput;
+    cin.ignore();
+    getline(cin, startInput);
+
+    // Trim leading and trailing whitespace for start building's name!
+    //Same logic as what we have used in BFS function!
+    int start = 0;
+    int end = (int)startInput.size() - 1;
+    while (start < (int)startInput.size() && (isspace(startInput[start]) || startInput[start] == '\r')) {
+        start++;
+    }
+    while (end >= start && (isspace(startInput[end]) || startInput[end] == '\r')) {
+        end--;
+    }
+
+    if (start > end) {
+        cout << "Error: Building name cannot be blank. please try again!!!" << endl;
+        return;
+    }
+    string startName = "";
+    for (int i = start; i <= end; i++) {
+        startName += startInput[i];
+    }
+
+    cout << "Enter destination building name --> ";
+    string destInput;
+    getline(cin, destInput);
+
+    // Trim leading and trailing whitespace for destination building
+    int destiStart = 0;
+    int destiEnd = (int)destInput.size() - 1;
+    while (destiStart < (int)destInput.size() && (isspace(destInput[destiStart]) || destInput[destiStart] == '\r')) {
+        destiStart++;
+    }
+    while (destiEnd >= destiStart && (isspace(destInput[destiEnd]) || destInput[destiEnd] == '\r')) {
+        destiEnd--;
+    }
+
+    if (destiStart > destiEnd) {
+        cout << "Error: Building name cannot be blank. please try again!!" << endl;
+        return;
+    }
+
+    string destName = "";
+    for (int i = destiStart; i <= destiEnd; i++) {
+        destName += destInput[i];
+    }
+
+    // Using findNode function to validate the given srcNode and destiNode!
+    int srcNode = findNode(startName);
+    int destiNode = findNode(destName);
+
+    if (srcNode == -1 || destiNode == -1) {
+        if (srcNode == -1 && destiNode != -1) {
+            cout << "Node : " << startName << " Does not exist in the current Graph. please try again" << endl;
+        } else if (srcNode != -1 && destiNode == -1) {
+            cout << "Node : " << destName << " Does not exist in the current Graph. please try again" << endl;
+        } else {
+            cout << "Nodes : " << startName << " and " << destName << " Do not exist in the current Graph. please try again!" << endl;
+        }
+        return;
+    }
+
+    cout << "========== SHORTEST PATH {BFS} ==========\n";
+    cout << "+++++++++++++++++++++++++++++++++++++++++" << endl;
+
+    // Edge case will be  same start and destination building
+    if (srcNode == destiNode) {
+        cout << names[srcNode] << endl;
+        cout << "Number of connections: 0 :(" << endl;
+        return;
+    }
+
+    vector<bool> status(names.size(), false);//status vector to keep track of Visited and not visited
+    vector<int> parent(names.size(), -1);
+    queue<int> que;
+
+    que.push(srcNode);
+    status[srcNode] = true;
+
+    while (!que.empty()) {
+        int u = que.front();
+        que.pop();
+
+        if (u == destiNode) {
+            break;
+        }
+
+        // Traverse to the closest negiboor first!
+        for (size_t i = 0; i < adjList[u].size(); i++) {
+            int v = adjList[u][i];
+
+            if (!status[v]) {
+                status[v] = true;
+                parent[v] = u;
+                que.push(v);
+            }
+        }
+    }
+
+    // If Destination Node could never be reached!
+    if (!status[destiNode]) {
+        cout << "No path exists between " << names[srcNode] << " and " << names[destiNode] << "." << endl;
+        return;
+    }
+
+    // Re constructing path from destination back to start using parent vector
+    vector<int> path;
+    int curr = destiNode;
+    while (curr != -1) {
+        path.push_back(curr);
+        curr = parent[curr];
+    }
+
+    // Print buildings in the order they were found!
+    for (int i = (int)path.size() - 1; i >= 0; i--) {
+        cout << names[path[i]] << endl;
+    }
+    cout << "Number of connections: " << (path.size() - 1) << endl;
+}
+
+
+
+// Option 17: Graph Connectivity Report 
+void CampusGraph::connectivityReport()const {
+
+    //if the Graph is empty! for some reason 
+    if (names.empty()) {
+        cout << "This graph is currently emty, please load graph data and try again!" << endl;
+        return;
+    }
+
+    int totalBuildings = (int)names.size();
+    int degreeSum = 0;
+    int maxDegree = 0;
+    vector<string> isolatedBuildings;
+
+    // Calculate degree sum -- max degree --  and isolated buildings!!!!
+    for (int i = 0; i < totalBuildings; i++) {
+        int deg = (int)adjList[i].size();
+        degreeSum += deg;
+
+        if (deg == 0) {
+            isolatedBuildings.push_back(names[i]);
+        }
+
+        if (deg > maxDegree) {
+            maxDegree = deg;
+        }
+    }
+
+    int totalConnections = degreeSum / 2;
+
+    // Loop through all buildings and save every building that has the maximum number of connections
+    // keeps them in the exact order they were loaded from the file, so we don't mess the data up
+    vector<string> highestDegreeBuildings;
+    for (int i = 0; i < totalBuildings; i++) {
+        if ((int)adjList[i].size() == maxDegree) {
+            highestDegreeBuildings.push_back(names[i]);
+        }
+    }
+
+    // Count connected buildings using  BF Search, same logic we used in 
+
+    vector<bool> status(names.size(), false);
+    int connectedComponents = 0;
+
+    for (int i = 0; i < totalBuildings; i++) {
+        if (!status[i]) {
+            connectedComponents++;
+            queue<int> que;
+            que.push(i);
+            status[i] = true;
+
+            while (!que.empty()) {
+                int u = que.front();
+                que.pop();
+
+                for (size_t j = 0; j < adjList[u].size(); j++) {
+                    int v = adjList[u][j];
+                    if (!status[v]) {
+                        status[v] = true;
+                        que.push(v);
+                    }
+                }
+            }
+        }
+    }
+
+    //The final Graph COnnectivity Report !! for option 17
+    cout << "========== GRAPH CONNECTIVITY REPORT ==========\n";
+    cout << "+++++++++++++++++++++++++++++++++++++++++++++++" << endl;
+    cout << "Total buildings: " << totalBuildings << endl;
+    cout << "Total connections: " << totalConnections << endl;
+    //if the building is isolated!
+    cout << "Isolated buildings: ";
+    if (isolatedBuildings.empty()) {
+        cout << "None" << endl;
+    } else {
+        for (size_t i = 0; i < isolatedBuildings.size(); i++) {
+            cout << isolatedBuildings[i];
+            if (i + 1 < isolatedBuildings.size()) {
+                cout << ", ";
+            }
+        }
+        cout << endl;
+    }
+    //Higest Degree
+    cout << "Highest degree (" << maxDegree << "): ";
+    for (size_t i = 0; i < highestDegreeBuildings.size(); i++) {
+        cout << highestDegreeBuildings[i];
+        if (i + 1 < highestDegreeBuildings.size()) {
+            cout << ", ";
+        }
+    }
+    cout << endl;
+    //Good connected Buildings!
+    cout << "Connected components: " << connectedComponents << endl;
 }

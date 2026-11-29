@@ -7,7 +7,7 @@ using namespace std;
 class CampusGraph
 {
     vector<string>names;//this will store the buildings name!
-    vector<vector<int> >adjList;//this will run praller to the names vector and will map each string to a integer
+    vector<vector<int>>adjList;//this will run praller to the names vector and will map each string to a integer
 
     int getOrAddNode(const string& name);//checks if a node already exist in the graph or not?
     int findNode(const string& nodeToFind);
@@ -16,6 +16,7 @@ class CampusGraph
 
     
     public:
+    //M1
     void loadBuildings(const string& filename);//load building from the data file
     void loadConnections(const string& filename);//loads connections from the data file
     void addEdge(const string& uName, const string& vName);//creates edges between buildings
@@ -23,6 +24,10 @@ class CampusGraph
     void viewBuildingsandConnection()const;// outputs every building and it's connections
     void generateGraphStats()const;// outputs graph stats
     string inputFromUser(const string& input);//get's the input from user to run a BFS search
+
+    //Final 
+    void shortestPath();//Finds the shortest path between two buildings using BFS
+    void connectivityReport() const;// Generates a connectivity report About graph option 17!
     
 };
 #endif
