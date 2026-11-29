@@ -47,7 +47,7 @@ void CampusGraph::loadBuildings(const string& filename){
 
         // Check if building already exists using normalName..
         bool duplicate = false;
-        for(int i = 0; i < names.size(); i++){
+        for(int i = 0; i < (int) names.size(); i++){
             if(normalName(names[i]) == normalName(buildingName)){
                 duplicate = true;
                 break;
@@ -216,7 +216,7 @@ void CampusGraph::loadConnections(const string& filename){
 
         // Rejecting Self loops and reverse conditions!
         bool alreadyConnected = false;
-        for(int i = 0; i < adjList[u].size(); i++){
+        for(int i = 0; i < (int) adjList[u].size(); i++){
             if(adjList[u][i] == v){
                 alreadyConnected = true;
                 break;
@@ -254,7 +254,7 @@ if the node alredy exist we don't create it again and if the node
 don't exist we can create it! */
 
 int CampusGraph::getOrAddNode(const string& name){
-    for(int i =0; i<names.size(); i++){
+    for(int i =0; i < (int) names.size(); i++){
         if(names[i] == name){
             return i;
         }
@@ -275,7 +275,7 @@ int CampusGraph::getOrAddNode(const string& name){
 //cheacking the names vector; invalid buildings will be disregarded!
 bool CampusGraph::isAvalidBuilding(const string& buildingName){
     bool isValid = false;
-    for(int i=0; i<names.size(); i++){
+    for(int i=0; i < (int) names.size(); i++){
         if(names[i] == buildingName){
             isValid = true;
         }
@@ -311,7 +311,7 @@ string CampusGraph::normalName(const string& name){
 
 //BFS healper function; to make sure that the node actually exist in the graph
 int CampusGraph::findNode(const string& nodeToFind) {
-    for(int i = 0; i < names.size(); i++) {
+    for(int i = 0; i < (int) names.size(); i++) {
         if(normalName(names[i]) == normalName(nodeToFind)) {
             return i;
         }
@@ -422,7 +422,7 @@ void CampusGraph::viewBuildingsandConnection()const{
     }
 
     //outputting the connections
-    for (int i = 0; i < names.size(); i++)
+    for (int i = 0; i < (int) names.size(); i++)
     {
 
         cout << names[i] << endl;
@@ -446,7 +446,7 @@ void CampusGraph::generateGraphStats()const{
 
     int validConnection =0;
 
-    for(int i =0; i < names.size(); i++){
+    for(int i =0; i < (int) names.size(); i++){
             validConnection += adjList[i].size();
     }
     if(validConnection != 0){
@@ -460,7 +460,7 @@ void CampusGraph::generateGraphStats()const{
 
     cout<<"Buildings Degrees : \n\n";
 
-    for(int i =0; i<names.size(); i++){
+    for(int i =0; i < (int) names.size(); i++){
         cout<<names[i]<<" : "<<adjList[i].size()<<endl;
     }
     cout<<"\n\n";
