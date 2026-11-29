@@ -130,9 +130,20 @@ Category Report:
 	Space Complexity: O(1).
 
 
+Example output for "facilities.txt":
 
+Category                Count    Percentage
+___________________________________________ 
+Library                 2        20.0%
+Tutoring Center         1        10.0%
+Student Services Office 1        10.0%
+Computer Lab            2        20.0%
+Classroom               3        30.0%
+Recreation              1        10.0%
+__________________________________________
+Total                   10       100.0%
 
-
+(THIS IS SHOWN IN the "Project2FinalHashTableImplementationTestCategoryReport.png")
 
 	
 PS: see attached screenshots in the "images" folder: "Project2FinalHashTableImplementationTestSearchByName.png" and "Project2FinalHashTableImplementationTestSearchByCategory.png"
