@@ -3,33 +3,38 @@ The Smart Campus Navigation and Facility Analytics System is a program that is d
 
 The project runs using three main data structures: a custom hash table for facility ID searches, an undirected graph for campus building connections, and a general tree for the academic department hierarchy.
 
-**Features**
+## Features
 
-1. View all facilities -
+### Facility Management
+1. **View all facilities** - Displays all accepted facilities loaded from data/facilities files
+2. **Search facility by ID** - Searches for a facility using its ID (ex: F001)
+3. **Search facility by name** - Finds facilities by name match
+4. **Search facility by category** - Finds facilities by category match
+5. **Facility category report** - Displays the number and percentage of facilities in each category
 
-2. Search facility by ID -
+### Campus Navigation 
+6. **View campus graph** - Displays campus buildings and the connections between them
+7. **Display graph counts and degrees** - Shows graph information, including the number of buildings, connections, and each building's degree
+8. **Find reachable buildings (BFS)** - Uses BFS to list buildings reachable from a selected starting building and their distances
+9. **Find shortest path (BFS)** - Finds and displays a shortest route between two buildings based on the number of connections
+10. **Graph connectivity report** - Reports connectivity information, including connected components, isolated buildings, and buildings with the highest degree
 
-3. View campus graph -
+### Department Management 
+11. **Add department** - Adds a department under an existing parent department. If the tree is empty, the first department becomes the root
+12. **Search department** - Searches for a department and displays its parent, number of direct children, and depth
+13. **Display department hierarchy** - Displays the department tree with indentation to show parent-child relationships
+14. **Preorder traversal** - Visits each department before its children
+15. **Postorder traversal** - Visits child departments before their parent
+16. **Level-Order traversal** - Visits departments one level at a time
+17. **Department statistics** -  Displays the total number of departments, number of leaf departments, and tree height
 
-4. Display graph counts and degrees - 
-
-5. Find reachable buildings (BFS) -
-
-6. Add department - 
-
-7. Search department -
-
-8. Display department hierarchy -
-
-9. Run preorder traversal - 
-
-**Data Structures Used**
+## Data Structures Used
 
 1. Facility ID Hash Table 
 2. Undirected Campus Graph 
 3. Department Tree 
 
-**Files**
+## Files
 
 data: 
   buildings.txt
