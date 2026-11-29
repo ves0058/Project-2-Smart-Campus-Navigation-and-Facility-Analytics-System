@@ -76,6 +76,7 @@ void CampusGraph::loadBuildings(const string& filename){
 //Here we will read the connection data from the bonnections.h file
 // and accourdlingy create those connections
 
+
 void CampusGraph::loadConnections(const string& filename){
     ifstream file(filename);
 
@@ -91,20 +92,30 @@ void CampusGraph::loadConnections(const string& filename){
 
     while(getline(file, line)){
         lineNum++;
-        // trim whitespace and '\r' from the line
+
+        // Trim whitespace and '\r' from the line
         int start = 0;
-        int end = line.size() -1;// end of the line!
+        int end = line.size() - 1;
 
         while(start < (int)line.size() && (isspace(line[start]) || line[start] == '\r')){
             start++;
         }
         while(end >= start && (isspace(line[end]) || line[end] == '\r')){
-            end --;
+            end--;
         }
 
-        if(start > end || line[start] == '#'){
-            continue;;
+        // Skip blank lines
+        if(start > end){
+            continue;
         }
+
+        // Report comment lines
+        if(line[start] == '#'){
+            cout << "File name: \"connections.txt\", Line number: "
+                 << lineNum << ", Reason: comment line." << endl;
+            continue;
+        }
+
         string clearLine = "";
         for(int i = start; i <= end; i++){
             clearLine += line[i];
@@ -112,7 +123,7 @@ void CampusGraph::loadConnections(const string& filename){
 
         stringstream ss(clearLine);
 
-     string buildingA = "", buildingB = "", extra = "";
+        string buildingA = "", buildingB = "", extra = "";
 
         // Reading building by building separated by '|' pipe and checking for any extra fields!
         if(!getline(ss, buildingA, '|') || !getline(ss, buildingB, '|') || getline(ss, extra)){
@@ -121,11 +132,12 @@ void CampusGraph::loadConnections(const string& filename){
             rejected++;
             continue;
         }
-        //Cleaning building A
-        int buildingAstart = 0;
-        int buildingAend = (int)buildingA.size() -1;
 
-        //skipping leading spaces , tabls and '\r'
+        // Cleaning building A
+        int buildingAstart = 0;
+        int buildingAend = (int)buildingA.size() - 1;
+
+        // Skipping leading spaces, tabs and '\r'
         while(buildingAstart < (int)buildingA.size()){
             if(buildingA[buildingAstart] == ' ' || buildingA[buildingAstart] == '\t' || buildingA[buildingAstart] == '\r'){
                 buildingAstart++;
@@ -135,78 +147,76 @@ void CampusGraph::loadConnections(const string& filename){
             }
         }
 
-        //skipping traling space tabs and '\r' at the end of the line
-        while (buildingAend >= buildingAstart) {
-            if (buildingA[buildingAend] == ' ' || buildingA[buildingAend] == '\t' || buildingA[buildingAend] == '\r') {
+        // Skipping trailing spaces, tabs and '\r' at the end of the line
+        while(buildingAend >= buildingAstart){
+            if(buildingA[buildingAend] == ' ' || buildingA[buildingAend] == '\t' || buildingA[buildingAend] == '\r'){
                 buildingAend--;
-            } else {
+            }
+            else{
                 break;
             }
         }
-        // cleaned string building
+
+        // Cleaned string building A
         string cleanA = "";
-        for (int i = buildingAstart; i <= buildingAend; i++) {
+        for(int i = buildingAstart; i <= buildingAend; i++){
             cleanA += buildingA[i];
         }
 
-        // Clean buildingB
+        // Clean building B
         int bStart = 0;
         int bEnd = buildingB.size() - 1;
 
-        // Skip leading spaces tabls and '\r'
-        while (bStart < (int)buildingB.size()) {
-            if (buildingB[bStart] == ' ' || buildingB[bStart] == '\t' || buildingB[bStart] == '\r') {
+        // Skip leading spaces, tabs and '\r'
+        while(bStart < (int)buildingB.size()){
+            if(buildingB[bStart] == ' ' || buildingB[bStart] == '\t' || buildingB[bStart] == '\r'){
                 bStart++;
-            } else {
+            }
+            else{
                 break;
             }
         }
 
-        // Skip leading spaces tabls and '\r' at the end
-        while (bEnd >= bStart) {
-            if (buildingB[bEnd] == ' ' || buildingB[bEnd] == '\t' || buildingB[bEnd] == '\r') {
+        // Skip trailing spaces, tabs and '\r' at the end
+        while(bEnd >= bStart){
+            if(buildingB[bEnd] == ' ' || buildingB[bEnd] == '\t' || buildingB[bEnd] == '\r'){
                 bEnd--;
-            } else {
+            }
+            else{
                 break;
             }
         }
 
         // Build the cleaned string
         string cleanB = "";
-        for (int i = bStart; i <= bEnd; i++) {
+        for(int i = bStart; i <= bEnd; i++){
             cleanB += buildingB[i];
         }
-
-
-
-
-        //////
 
         // Find index of both buildings
         int u = findNode(cleanA);
         int v = findNode(cleanB);
 
-        // This is the crucial part of the code this is where we would 
-        //  1. that not same connection are created twice,
-        //  2. If a building don't exist in the building list, the connection can't be made
-        //  3. if both buildings don't exist in the the building list then reject the load!
-
+        // Check that both buildings exist in the building list
         if(u == -1 || v == -1){
             if(u == -1 && v != -1){
                 cout << "Warning :: File : " << filename << " at line " << lineNum 
                      << " -> Building : " << cleanA << " does not exist in buildings list. Can't make connection!" << endl;
-            } else if(u != -1 && v == -1){
+            }
+            else if(u != -1 && v == -1){
                 cout << "Warning :: File : " << filename << " at line " << lineNum 
                      << " -> Building : " << cleanB << " does not exist in buildings list. Can't make connection!" << endl;
-            } else {
+            }
+            else{
                 cout << "Warning :: File : " << filename << " at line " << lineNum 
                      << " -> Both " << cleanA << " and " << cleanB << " do not exist in buildings list. Can't make connection!" << endl;
             }
+
             rejected++;
             continue;
         }
 
-        // Rejecting self connection here! 
+        // Reject self connection
         if(u == v){
             cout << "Warning :: File : " << filename << " at line " << lineNum 
                  << " -> Building : " << cleanA << " cannot connect to itself. Can't make connection!" << endl;
@@ -214,9 +224,9 @@ void CampusGraph::loadConnections(const string& filename){
             continue;
         }
 
-        // Rejecting Self loops and reverse conditions!
+        // Reject duplicate and reverse connections
         bool alreadyConnected = false;
-        for(int i = 0; i < (int) adjList[u].size(); i++){
+        for(int i = 0; i < (int)adjList[u].size(); i++){
             if(adjList[u][i] == v){
                 alreadyConnected = true;
                 break;
@@ -230,18 +240,18 @@ void CampusGraph::loadConnections(const string& filename){
             continue;
         }
 
-        // If everting is good then adding a bidirectional connection
+        // Add a bidirectional connection
         adjList[u].push_back(v);
         adjList[v].push_back(u);
         accepted++;
     }
+
     file.close();
-    //letting the user know how many buildings were accepted rejected! 
-    cout << filename << ": " << accepted << " accepted, " << rejected << " rejected" << endl;
 
+    // Display load summary
+    cout << filename << ": " << accepted << " accepted, "
+         << rejected << " rejected" << endl << endl;
 }
-
-
 
 /*Here we would either get the index of the building or add a new building to the names vectord
 and keep up with the indexes for the integer vector that maps each building names with integer index.

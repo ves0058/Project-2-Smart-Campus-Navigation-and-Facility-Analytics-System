@@ -4,6 +4,7 @@
 
 int main(int argc, char *argv[])
 {
+<<<<<<< Updated upstream
     string dataDir = "data";
     string loadgraphbuildings = dataDir + "/buildings.txt";
     string loadgraphconnections = dataDir + "/connections.txt";
@@ -12,6 +13,10 @@ int main(int argc, char *argv[])
     string DepartmentsFile = dataDir + "/departments.txt";
     
 
+=======
+
+    string dataDir = "data";
+>>>>>>> Stashed changes
     if (argc > 1)
     {
         dataDir = argv[1];
@@ -19,17 +24,28 @@ int main(int argc, char *argv[])
         {
             dataDir.pop_back();
         }
+<<<<<<< Updated upstream
         
         loadgraphbuildings = dataDir + "/buildings.txt";
         loadgraphconnections = dataDir + "/connections.txt";
         BuildingsFile = dataDir + "/buildings.txt";
         FacilitiesFile = dataDir + "/facilities.txt";
         DepartmentsFile = dataDir + "/departments.txt";
+=======
+       
+>>>>>>> Stashed changes
     }
 
     Manager manager;
     CampusGraph graph;
     DepartmentTree department;
+
+
+        string loadgraphbuildings = dataDir + "/buildings.txt";
+        string loadgraphconnections = dataDir + "/connections.txt";
+        string BuildingsFile = dataDir + "/buildings.txt";
+        string FacilitiesFile = dataDir + "/facilities.txt";
+        string DepartmentsFile = dataDir + "/departments.txt";
 
     
 

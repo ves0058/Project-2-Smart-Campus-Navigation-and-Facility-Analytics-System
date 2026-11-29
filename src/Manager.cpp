@@ -236,12 +236,6 @@ void Manager::loadBuildingsFromFile(string fileName)
 	fin.open(fileName);
 	
 	// validates file-opening
-	if (fin.fail())
-	{
-		cout << "File error: cannot open. Treated as empty." << endl;
-		cout << "buildings.txt: 0 accepted, 0 rejected" << endl;
-		return;
-	}
 
 	int accepted = 0;
 	int rejected = 0;
@@ -298,18 +292,7 @@ void Manager::loadBuildingsFromFile(string fileName)
 			continue;	
 		}
 	}
-	
-	if (buildings.size() == 0)
-	{
-		cout << "File is empty." << endl;
-		cout << "buildings.txt: 0 accepted, 0 rejected" << endl;
-	}
-	else
-	{
-		cout << "buildings.txt: " << accepted << " accepted, " << rejected << " rejected" << endl;
-	}
 
-	cout << endl;
 
 	// close resources
 	fin.close();

@@ -31,6 +31,7 @@ bool DepartmentTree::isEmpty() const {
     return root == nullptr;
 }
 // This function loads departments from the department file provided
+
 void DepartmentTree::loadFromFile(const string& dataDirectory)  {
     string filePath = dataDirectory + "/departments.txt";
     ifstream inputFile(filePath);
@@ -39,6 +40,7 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
         cout << "Error opening departments.txt\n";
         return;
     }
+
     string line;
     int accepted = 0;
     int rejected = 0;
@@ -46,16 +48,23 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
 
     while (getline(inputFile, line)) {
         lineNumber++;
+
         size_t first = line.find_first_not_of(" \t\r\n");
 
         if (first == string::npos) {
             continue;
         }
+
         size_t last = line.find_last_not_of(" \t\r\n");
         line = line.substr(first, last - first + 1);
+
+        // Report comment lines
         if (line[0] == '#') {
+            cout << "File name: \"departments.txt\", Line number: "
+                 << lineNumber << ", Reason: comment line." << endl;
             continue;
         }
+
         string departmentName;
         string parentName;
         string extraField;
@@ -71,6 +80,7 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
             rejected++;
             continue;
         }
+
         first = departmentName.find_first_not_of(" \t\r\n");
 
         if (first == string::npos) {
@@ -79,9 +89,9 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
             rejected++;
             continue;
         }
+
         last = departmentName.find_last_not_of(" \t\r\n");
-        departmentName =
-            departmentName.substr(first, last - first + 1);
+        departmentName = departmentName.substr(first, last - first + 1);
 
         first = parentName.find_first_not_of(" \t\r\n");
 
@@ -91,6 +101,7 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
             rejected++;
             continue;
         }
+
         last = parentName.find_last_not_of(" \t\r\n");
         parentName = parentName.substr(first, last - first + 1);
 
@@ -98,9 +109,9 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
 
         for (size_t i = 0; i < normalizedParent.length(); i++) {
             normalizedParent[i] =
-                tolower(static_cast<unsigned char>(
-                    normalizedParent[i]));
+                tolower(static_cast<unsigned char>(normalizedParent[i]));
         }
+
         if (root == nullptr) {
             if (normalizedParent != "none") {
                 cout << "Line " << lineNumber
@@ -108,6 +119,7 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
                 rejected++;
                 continue;
             }
+
             root = new DepartmentNode;
             root->name = departmentName;
             root->parent = nullptr;
@@ -115,19 +127,21 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
             accepted++;
             continue;
         }
+
         if (normalizedParent == "none") {
             cout << "Line " << lineNumber
                  << ": Additional root department.\n";
             rejected++;
             continue;
         }
-        // This function searches for the department and its parent node
+
+        // Search for the department and its parent node
         DepartmentNode* parentNode = nullptr;
         bool duplicate = false;
 
         stack<DepartmentNode*> nodes;
         nodes.push(root);
-        
+
         while (!nodes.empty()) {
             DepartmentNode* current = nodes.top();
             nodes.pop();
@@ -137,50 +151,55 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
 
             for (size_t i = 0; i < currentName.length(); i++) {
                 currentName[i] =
-                    tolower(static_cast<unsigned char>(
-                        currentName[i]));
+                    tolower(static_cast<unsigned char>(currentName[i]));
             }
+
             for (size_t i = 0; i < compareName.length(); i++) {
                 compareName[i] =
-                    tolower(static_cast<unsigned char>(
-                        compareName[i]));
+                    tolower(static_cast<unsigned char>(compareName[i]));
             }
+
             if (currentName == compareName) {
                 duplicate = true;
             }
+
             string currentParent = current->name;
             string compareParent = parentName;
 
             for (size_t i = 0; i < currentParent.length(); i++) {
                 currentParent[i] =
-                    tolower(static_cast<unsigned char>(
-                        currentParent[i]));
+                    tolower(static_cast<unsigned char>(currentParent[i]));
             }
+
             for (size_t i = 0; i < compareParent.length(); i++) {
                 compareParent[i] =
-                    tolower(static_cast<unsigned char>(
-                        compareParent[i]));
+                    tolower(static_cast<unsigned char>(compareParent[i]));
             }
+
             if (currentParent == compareParent) {
                 parentNode = current;
             }
+
             for (size_t i = 0; i < current->children.size(); i++) {
                 nodes.push(current->children[i]);
             }
         }
+
         if (duplicate) {
             cout << "Line " << lineNumber
                  << ": Duplicate department.\n";
             rejected++;
             continue;
         }
+
         if (parentNode == nullptr) {
             cout << "Line " << lineNumber
                  << ": Parent department not found.\n";
             rejected++;
             continue;
         }
-        // This creates and attaches the new department
+
+        // Create and attach the new department
         DepartmentNode* newNode = new DepartmentNode;
 
         newNode->name = departmentName;
@@ -190,10 +209,14 @@ void DepartmentTree::loadFromFile(const string& dataDirectory)  {
 
         accepted++;
     }
+
     inputFile.close();
+
+    // Display load summary
     cout << filePath << ": " << accepted
-     << " accepted, " << rejected << " rejected\n";
+         << " accepted, " << rejected << " rejected" << endl << endl;
 }
+
 // This function adds a department using user input
 void DepartmentTree::addDepartment() {
     string departmentName;
