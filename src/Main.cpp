@@ -4,13 +4,6 @@
 
 int main(int argc, char *argv[])
 {
-    string dataDir = "data";
-    string loadgraphbuildings = dataDir + "/buildings.txt";
-    string loadgraphconnections = dataDir + "/connections.txt";
-    string BuildingsFile = dataDir + "/buildings.txt";
-    string FacilitiesFile = dataDir + "/facilities.txt";
-    string DepartmentsFile = dataDir + "/departments.txt";
-    
 
     if (argc > 1)
     {
@@ -19,21 +12,27 @@ int main(int argc, char *argv[])
         {
             dataDir.pop_back();
         }
-        
-        loadgraphbuildings = dataDir + "/buildings.txt";
-        loadgraphconnections = dataDir + "/connections.txt";
-        BuildingsFile = dataDir + "/buildings.txt";
-        FacilitiesFile = dataDir + "/facilities.txt";
-        DepartmentsFile = dataDir + "/departments.txt";
+
     }
 
     Manager manager;
     CampusGraph graph;
     DepartmentTree department;
+
     
 
     department.loadFromFile(DepartmentsFile);
     
+
+
+    string loadgraphbuildings = dataDir + "/buildings.txt";
+    string loadgraphconnections = dataDir + "/connections.txt";
+    string BuildingsFile = dataDir + "/buildings.txt";
+    string FacilitiesFile = dataDir + "/facilities.txt";
+
+    department.loadFromFile(dataDir);
+
+
     graph.loadBuildings(loadgraphbuildings);
     graph.loadConnections(loadgraphconnections);
 

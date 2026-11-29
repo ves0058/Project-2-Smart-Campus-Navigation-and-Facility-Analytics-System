@@ -14,7 +14,7 @@ class HashTable
 	private:
 		// dynamic-array: initial capacity is set in constructor parameter
 		vector<vector<Facility>> facilities{101}; // use prime number 101 as a capacity to distribute the elements evenly
-		
+
 		int DSA_size = 0; // number of facilities in hash table
 
 		int collisions = 0; // number of collisions encountered during loading for accepted insertions
