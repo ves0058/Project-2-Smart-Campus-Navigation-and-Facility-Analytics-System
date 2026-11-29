@@ -92,6 +92,51 @@ Number of rejected items (duplicates): 2
 
 PS: see attached screenshots in the "images" folder
 
+_________________
+Final Submission.
+_________________
+
+Additional data structure:
+	In addition to the hash table (used for ID lookup), HashTable class keeps a vector "facs" that stores every 
+	accepted facility in file order (rejected lines are not added). It is used for search by name, search by category and the category
+	report, because the hash table is indexed by ID and cannot locate a name or category directly. The requirements allow a simple scan for these
+	operations. A vector "categories" stores distinct category names (case-insensitive, first spelling kept). 
+
+	Extra space: O(m) for "facs" and O(c) for "categories", where "m" is the number of accepted facilities and "c" is the number of distinct categories.
+
+Search Facility By Name:
+	The user enters a complete Facility Name. The input is trimmed (outer whitespace removed) and compared with every facility name in "facs"
+	ignoring case (exact match, no partial matching). All mathcing facilities are displayed in file order, followed by the match count.
+	If nothing matches, a "not found" message is shown and the count is 0.
+
+	Time Complexity: O(m), one pass through "facs".
+	Space Complexity: O(1).
+
+Search Facility By Category:
+	The user eneters a complete Category. The input is trimmed and compared with the category of every facility in "facts" ignoring case (exact match).
+	All matching facilities are displayed in file order, followe by the match count. If nothing mathces, a "not found" message is shown and the count is 0.
+	
+	Time Complexity: O(m), one pass through "facs" + O(c) if "doesCategoryExist() is called first".
+	Space Complexity: O(1).	
+Category Report:
+	For every distinct category the report shows the facility count and the percentage of all accpeted facilities (one decimal place). Category
+	names are grouped ignoring capitalization, and the spelling of the first accepted category is preserved. The last row shows the total count and 100.0%.
+
+	Empty table: the program prints "No facilities are available." and "Total: 0". The percentage is not calculated in this case, so division by zero is impossible.
+
+	Percentage Formula: count * 100.0 / total (floating point division).
+
+	Time Complexity: O(c*m) for each of the "c" categories the program passes through the "m" facilities in "facs".
+	Space Complexity: O(1).
+
+
+
+
+
+
+	
+PS: see attached screenshots in the "images" folder: "Project2FinalHashTableImplementationTestSearchByName.png" and "Project2FinalHashTableImplementationTestSearchByCategory.png"
+
 _______________________
         Member 2
 _______________________
