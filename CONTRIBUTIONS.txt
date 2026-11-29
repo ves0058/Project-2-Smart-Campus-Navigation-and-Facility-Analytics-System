@@ -21,6 +21,12 @@ Description:
 -> added logic that count collisions as they occur. 
 -> Developed everything on my own branch "HashTableImplementationRodion", commited regularly, coordinated changes with teammates, and merged them into "main" branch.
 -> Worked on the complexity analysis file.
+-> Implemented search methods by facility name category.
+-> Integrated the search methods into the Manager class to make them accessible through its interface.
+-> Implemented a facility category report that groups categories case - insensitively while preserving their original spelling and capitalization.
+-> Added facility counts and percentages rounded to one decimal place, calculated using the loaded data.
+-> Preserved the original order of categories as they appear in the input file.
+-> Handled the case where no facilities are loaded by displaying an appropriate message and a total count of zero, avoiding division by zero.
 
 _______________________
         Member 2
