@@ -63,7 +63,7 @@ void CampusGraph::loadBuildings(const string& filename){
 
         // when everting is valid add the building to the vector! success!
         names.push_back(buildingName);
-        adjList.push_back({});
+        adjList.push_back(vector<int>());
         accepted++;
     }
     file.close();
@@ -265,7 +265,7 @@ int CampusGraph::getOrAddNode(const string& name){
 
     /*Creating an extra spot for the future building index
      so both names and adjList vectors can run paraller*/ 
-    adjList.push_back({});
+    adjList.push_back(vector<int>());
 
     return newIdx;
 }
@@ -337,7 +337,7 @@ void CampusGraph::addEdge(const string& uNodeName, const string& vNodeName){
 void CampusGraph::bfs(){
     cout << "Enter starting building name: ";
     string input;
-    cin.ignore();
+    //cin.ignore();
     getline(cin, input);
 
     // Trim leading whitespace, tabs, and returns
@@ -483,7 +483,6 @@ void CampusGraph::shortestPath(){
 
     cout << "Enter starting building name --> ";
     string startInput;
-    cin.ignore();
     getline(cin, startInput);
 
     // Trim leading and trailing whitespace for start building's name!
