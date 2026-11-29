@@ -436,7 +436,7 @@ void DepartmentTree::postorderTraversal() {
     }
 }
 // This function displays departments using level order traversal
-void DepartmentTree::levelOrderTraversal() {
+void DepartmentTree::levelorderTraversal() {
     if (root == nullptr) {
         cout << "No departments are loaded.\n";
         return;
