@@ -1,518 +1,1149 @@
-# M1 Test Results
+Test Results — Smart Campus Navigation and Facility Analytics System
+Every test entry from 1 to 64 uses the same layout, with Test 30 marked PASS now that Test 31 verified the collision case, and Test 17 kept noted as a repeat of Test 7.
+
+
+
 
 Test Number: 1
-
 Description: [M1] Valid records and comment lines in sample data files.
 
-Input: departments.txt, data/connections.txt, buildings.txt, facilities.txt.
+Input: Ran with departments.txt, data/connections.txt, buildings.txt, and facilities.txt.
 
-Expected Result: Valid records should be accepted, comment lines should be skipped, and all files should load without errors.
+Expected Result: Valid records are accepted, comment lines are skipped, and all files load without errors.
 
 Actual Result:
-- departments.txt: 7 accepted, 0 rejected.
-- data/connections.txt: 6 accepted, 0 rejected.
-- buildings.txt: 7 accepted, 0 rejected.
-- facilities.txt: 10 accepted, 0 rejected.
-- Comment lines at line 1 were correctly skipped.
-- Hash table capacity: 101, entries: 10, collisions: 0.
+
+departments.txt: 7 accepted, 0 rejected.
+
+data/connections.txt: 6 accepted, 0 rejected.
+
+buildings.txt: 7 accepted, 0 rejected.
+
+facilities.txt: 10 accepted, 0 rejected.
+
+Comment lines on line 1 were skipped cleanly.
+
+Hash table capacity: 101, entries: 10, collisions: 0.
 
 Status: PASS
-
----
 
 Test Number: 2
-
 Description: [M1] Missing building data file.
 
-Input: Temporarily renamed data/buildings.txt to data/buildings_backup.txt.
+Input: Renamed data/buildings.txt to data/buildings_backup.txt before running.
 
-Expected Result: The program should display an error saying that the building file cannot be accessed.
+Expected Result: The program reports that the building file cannot be accessed and keeps running.
 
 Actual Result:
-- Error: File data/buildings.txt cannot be accessed.
-- Building loading reported 0 accepted, 0 rejected.
-- Connections and facilities could not find their referenced buildings.
-- The program continued to display the main menu.
+
+Error: File data/buildings.txt cannot be accessed.
+
+Building loading reported 0 accepted, 0 rejected.
+
+Connections and facilities could not match their referenced buildings.
+
+The main menu still came up normally.
 
 Status: PASS
-
----
 
 Test Number: 3
-
 Description: [M1] Duplicate building names differing only by capitalization.
 
-Input: Added "library" as a separate entry while "Library" already existed in buildings.txt.
+Input: Added "library" to buildings.txt while "Library" was already there.
 
-Expected Result: The program should recognize the duplicate regardless of capitalization, reject the second entry, and keep the original building.
+Expected Result: The program catches the case-insensitive duplicate, rejects "library", and keeps "Library".
 
 Actual Result:
-- Warning: [data/buildings.txt:3] Duplicate building: Library.
-- File name: "buildings.txt", Line number: 3, Reason: duplicate.
-- buildings.txt: 7 accepted, 1 rejected.
+
+Warning: [data/buildings.txt:3] Duplicate building: Library.
+
+File name: "buildings.txt", Line number: 3, Reason: duplicate.
+
+buildings.txt: 7 accepted, 1 rejected.
 
 Status: PASS
 
----
-
 Test Number: 4
-
 Description: [M1] Duplicate facility IDs differing only by capitalization.
 
 Input: Added "f001" while "F001" already existed in data/facilities.txt.
 
-Expected Result: The program should recognize the duplicate ID regardless of capitalization, reject the second record, and keep the original facility.
+Expected Result: The program catches the duplicate ID regardless of case, rejects the second one, and keeps the original record.
 
 Actual Result:
-- File name: "facilities.txt", Line number: 3, Reason: duplicate is rejected.
-- facilities.txt: 10 accepted, 1 rejected.
-- Hash table capacity: 101, entries: 10, collisions: 0.
+
+File name: "facilities.txt", Line number: 3, Reason: duplicate is rejected.
+
+facilities.txt: 10 accepted, 1 rejected.
+
+Hash table capacity: 101, entries: 10, collisions: 0.
 
 Status: PASS
-
----
 
 Test Number: 5
-
 Description: [M1] Unknown building references in connections.
 
-Input: Changed one valid connection to reference "Fake Building", which does not exist in buildings.txt.
+Input: Changed a valid connection to point to "Fake Building", which is not in buildings.txt.
 
-Expected Result: The program should reject the invalid connection and continue loading the remaining valid connections.
+Expected Result: The program rejects the bad connection and still loads the valid ones.
 
 Actual Result:
-- File name: "data/connections.txt", Line number: 2, Reason: Building Fake Building does not exist in buildings list.
-- data/connections.txt: 5 accepted, 1 rejected.
+
+File name: "data/connections.txt", Line number: 2, Reason: Building Fake Building does not exist in buildings list.
+
+data/connections.txt: 5 accepted, 1 rejected.
 
 Status: PASS
-
----
 
 Test Number: 6
-
 Description: [M1] Duplicate and reversed connections.
 
-Input: Added the existing connection Library|Student Union twice, with the second entry reversed as Student Union|Library.
+Input: Added Library|Student Union twice, with the second one reversed as Student Union|Library.
 
-Expected Result: The program should reject both duplicate connections, even when the building order is reversed, and keep the original connection.
+Expected Result: Both duplicate entries are rejected—even in reverse order—and the original connection stays intact.
 
 Actual Result:
-- Line 8: Connection between Library and Student Union already exists.
-- Line 9: Connection between Student Union and Library already exists.
-- data/connections.txt: 6 accepted, 2 rejected.
+
+Line 8: Connection between Library and Student Union already exists.
+
+Line 9: Connection between Student Union and Library already exists.
+
+data/connections.txt: 6 accepted, 2 rejected.
 
 Status: PASS
 
----
-
 Test Number: 7
-
 Description: [M1] Unknown department parent.
 
 Input: Added "Test Department|Unknown Parent" to data/departments.txt.
 
-Expected Result: The program should reject the department because its parent does not exist.
+Expected Result: The program rejects the department because its parent does not exist.
 
 Actual Result:
-- File name: "departments.txt", Line number: 9, Reason: Parent department not found.
-- departments.txt: 7 accepted, 1 rejected.
+
+File name: "departments.txt", Line number: 9, Reason: Parent department not found.
+
+departments.txt: 7 accepted, 1 rejected.
 
 Status: PASS
-
----
 
 Test Number: 8
-
 Description: [M1] Facility ID searches.
 
-Input: Searched using F001, f001, ABC, and F999.
+Input: Searched for F001, f001, ABC, and F999.
 
-Expected Result: The program should find existing IDs, accept lowercase input, reject invalid formats, and report IDs that do not exist.
+Expected Result: Existing IDs are found, lowercase input works, bad formats are rejected, and missing IDs report not found.
 
 Actual Result:
-- F001: Found Main Reading Room | Library | Library.
-- f001: Converted to uppercase and found the same facility.
-- ABC: Rejected with an invalid-format message.
-- F999: Reported that no facility with that ID exists.
+
+F001: Found Main Reading Room | Library | Library.
+
+f001: Normalized to uppercase and matched the same facility.
+
+ABC: Rejected with an invalid-format message.
+
+F999: Reported that no facility with that ID exists.
 
 Status: PASS
-
----
 
 Test Number: 9
-
 Description: [M1] Hash table collision handling using separate chaining.
 
-Input: Added F033|Collision Test|Library|Library to facilities.txt. F033 and the existing ID F001 produce the same hash index (5).
+Input: Added F033|Collision Test|Library|Library to facilities.txt (same hash index 5 as F001).
 
-Expected Result: The program should detect the collision, use separate chaining to store both facilities, and keep both records in the hash table.
+Expected Result: The collision is detected, separate chaining stores both entries, and both stay in the table.
 
 Actual Result:
-- facilities.txt: 11 accepted, 0 rejected.
-- Hash capacity: 101.
-- Entries: 11.
-- Collisions: 1.
+
+facilities.txt: 11 accepted, 0 rejected.
+
+Hash capacity: 101.
+
+Entries: 11.
+
+Collisions: 1.
 
 Status: PASS
-
----
 
 Test Number: 10
-
 Description: [M1] Blank lines in data files.
 
-Input: Added a blank line between valid building records in buildings.txt.
+Input: Put a blank line between valid building entries in buildings.txt.
 
-Expected Result: The program should identify and skip blank lines without affecting valid records or stopping file loading.
+Expected Result: Blank lines are skipped without breaking file loading or valid records.
 
 Actual Result:
-- File name: "buildings.txt", Line number: 1, Reason: comment line.
-- File name: "buildings.txt", Line number: 2, Reason: empty line.
-- buildings.txt: 7 accepted, 0 rejected.
-- The program continued to display the main menu.
+
+File name: "buildings.txt", Line number: 1, Reason: comment line.
+
+File name: "buildings.txt", Line number: 2, Reason: empty line.
+
+buildings.txt: 7 accepted, 0 rejected.
+
+The program continued to display the main menu.
 
 Status: PASS
-
----
 
 Test Number: 11
-
 Description: [M1] Records with too few or too many fields.
 
-Input: Added two invalid records to data/connections.txt: Library (too few fields) and Library|Gym|ExtraField (too many fields).
+Input: Added Library (too few fields) and Library|Gym|ExtraField (too many fields) to data/connections.txt.
 
-Expected Result: The program should identify and reject both invalid records while continuing to load the valid connections.
+Expected Result: Both malformed rows are rejected while valid connections still load.
 
 Actual Result:
-- File name: "data/connections.txt", Line number: 2, Reason: Malformed line.
-- File name: "data/connections.txt", Line number: 3, Reason: Malformed line.
-- data/connections.txt: 6 accepted, 2 rejected.
-- The program continued to display the main menu.
+
+File name: "data/connections.txt", Line number: 2, Reason: Malformed line.
+
+File name: "data/connections.txt", Line number: 3, Reason: Malformed line.
+
+data/connections.txt: 6 accepted, 2 rejected.
+
+The program continued to display the main menu.
 
 Status: PASS
-
----
 
 Test Number: 12
-
 Description: [M1] Duplicate-key insertion attempt in the hash table.
 
-Input: Added F001|Duplicate Test|Library|Library to data/facilities.txt while F001 already existed.
+Input: Added F001|Duplicate Test|Library|Library to data/facilities.txt when F001 already existed.
 
-Expected Result: The hash table should reject the duplicate ID, keep the original facility, and leave the collision count unchanged.
+Expected Result: The duplicate key is rejected, the original facility stays put, and the collision count does not change.
 
 Actual Result:
-- File name: "facilities.txt", Line number: 3, Reason: duplicate is rejected.
-- facilities.txt: 10 accepted, 1 rejected.
-- Hash table capacity: 101.
-- Entries: 10.
-- Collisions: 0.
-- The program continued to display the main menu.
+
+File name: "facilities.txt", Line number: 3, Reason: duplicate is rejected.
+
+facilities.txt: 10 accepted, 1 rejected.
+
+Hash table capacity: 101.
+
+Entries: 10.
+
+Collisions: 0.
+
+The program continued to display the main menu.
 
 Status: PASS
-
----
 
 Test Number: 13
-
 Description: [M1] BFS from a connected building.
 
-Input: Selected menu option 5 and entered Library as the starting building.
+Input: Picked menu option 5 and entered Library as the starting building.
 
-Expected Result: BFS should visit all buildings connected to Library, display their shortest distances, and avoid visiting the same building repeatedly.
+Expected Result: BFS reaches all buildings connected to Library, prints shortest distances, and does not revisit nodes.
 
 Actual Result:
-- Library (distance 0).
-- Student Union (distance 1).
-- Business Building (distance 1).
-- Science Building (distance 2).
-- Gym (distance 2).
-- Engineering Building (distance 3).
+
+Library (distance 0).
+
+Student Union (distance 1).
+
+Business Building (distance 1).
+
+Science Building (distance 2).
+
+Gym (distance 2).
+
+Engineering Building (distance 3).
 
 Status: PASS
-
----
 
 Test Number: 14
-
 Description: [M1] BFS from an isolated building.
 
-Input: Selected menu option 5 and entered Observatory as the starting building.
+Input: Picked menu option 5 and entered Observatory as the starting building.
 
-Expected Result: BFS should display only Observatory at distance 0, report 1 of 7 buildings reachable, and finish normally.
+Expected Result: BFS shows only Observatory at distance 0, reports 1 of 7 reachable, and exits cleanly to the menu.
 
 Actual Result:
-- Observatory (distance 0).
-- Reachable: 1 of 7 buildings.
+
+Observatory (distance 0).
+
+Reachable: 1 of 7 buildings.
 
 Status: PASS
-
----
 
 Test Number: 15
-
 Description: [M1] BFS with an unknown starting building.
 
-Input: Selected menu option 5 and entered Bsines as the starting building.
+Input: Picked menu option 5 and entered Bsines as the starting building.
 
-Expected Result: The program should display an error for an unknown building and allow the user to try again without crashing.
+Expected Result: The program prints an unknown-building error and lets you try again without crashing.
 
 Actual Result:
-- Node: Bsines does not exist in the current Graph.
-- The program displayed an error message and allowed another attempt.
+
+Node: Bsines does not exist in the current Graph.
+
+Displayed an error message and allowed another try.
 
 Status: PASS
-
----
 
 Test Number: 16
-
 Description: [M1] BFS with multiple connected components.
 
-Input: Selected menu option 5 and entered Library as the starting building.
+Input: Picked menu option 5 and entered Library as the starting building.
 
-Expected Result: BFS should visit only buildings connected to Library and leave out buildings in separate components.
+Expected Result: BFS only visits buildings in Library's component and skips separate components.
 
 Actual Result:
-- Library (distance 0).
-- Student Union (distance 1).
-- Business Building (distance 1).
-- Science Building (distance 2).
-- Gym (distance 2).
-- Engineering Building (distance 3).
-- Observatory was not visited.
+
+Library (distance 0).
+
+Student Union (distance 1).
+
+Business Building (distance 1).
+
+Science Building (distance 2).
+
+Gym (distance 2).
+
+Engineering Building (distance 3).
+
+Observatory was not visited.
 
 Status: PASS
-
----
 
 Test Number: 17
-
 Description: [M1] Unknown department parent.
 
-Input: Selected menu option 6, entered Test Department as the department name, and entered test parent as the parent name.
+Input: Picked menu option 6, entered Test Department, and entered test parent as the parent.
 
-Expected Result: The program should reject the department because the parent does not exist.
+Expected Result: The department is rejected because its parent does not exist.
 
 Actual Result:
-- Parent department not found.
-- Department was not added.
 
-Status: PASS (duplicate of Test 7; not counted as a separate test).
+Parent department not found.
 
----
+Department was not added.
+
+Status: PASS (duplicate of Test 7; not counted as a separate test)
 
 Test Number: 18
-
 Description: [M1] Search for the root department.
 
-Input: Selected menu option 7 and searched for University.
+Input: Picked menu option 7 and searched for University.
 
-Expected Result: The program should find the root department and display its information.
+Expected Result: The root department is found and its details are shown.
 
 Actual Result:
-- Department: University.
-- Parent: None.
-- Direct children: 2.
-- Depth: 0.
+
+Department: University.
+
+Parent: None.
+
+Direct children: 2.
+
+Depth: 0.
 
 Status: PASS
-
----
 
 Test Number: 19
-
 Description: [M1] Search for a non-root department.
 
-Input: Selected menu option 7 and searched for Computer Science.
+Input: Picked menu option 7 and searched for Computer Science.
 
-Expected Result: The program should find the department and display its parent, direct children, and depth.
+Expected Result: The department is found along with its parent, direct children count, and depth.
 
 Actual Result:
-- Department: Computer Science.
-- Parent: College of Engineering.
-- Direct children: 0.
-- Depth: 2.
+
+Department: Computer Science.
+
+Parent: College of Engineering.
+
+Direct children: 0.
+
+Depth: 2.
 
 Status: PASS
-
----
 
 Test Number: 20
-
 Description: [M1] Search for a department that does not exist.
 
-Input: Selected menu option 7 and searched for Fake Department.
+Input: Picked menu option 7 and searched for Fake Department.
 
-Expected Result: The program should display a message saying that the department does not exist.
+Expected Result: The program says the department does not exist.
 
 Actual Result:
-- Department not found.
+
+Department not found.
 
 Status: PASS
-
----
 
 Test Number: 21
-
 Description: [M1] Reject a duplicate department.
 
-Input: Selected menu option 6 and tried to add Computer Science, which already exists.
+Input: Picked menu option 6 and tried adding Computer Science again.
 
-Expected Result: The program should reject the duplicate department and keep the existing entry.
+Expected Result: The duplicate department is rejected and the existing one stays.
 
 Actual Result:
-- Department already exists.
+
+Department already exists.
 
 Status: PASS
-
----
 
 Test Number: 22
-
 Description: [M1] Preorder traversal of the department tree.
 
-Input: Selected menu option 9.
+Input: Picked menu option 9.
 
-Expected Result: The program should display departments in preorder, visiting each parent before its children.
+Expected Result: Departments print in preorder (parent before children).
 
 Actual Result:
-- University.
-- College of Engineering.
-- Computer Science.
-- Electrical Engineering.
-- College of Science.
-- Mathematics.
-- Physics.
+
+University.
+
+College of Engineering.
+
+Computer Science.
+
+Electrical Engineering.
+
+College of Science.
+
+Mathematics.
+
+Physics.
 
 Status: PASS
 
----
-
 Test Number: 23
-
 Description: [M1] Invalid menu input.
 
 Input: Entered abc at the main menu.
 
-Expected Result: The program should reject the input and return to the menu without crashing.
+Expected Result: The input is rejected and the menu comes back without crashing.
 
 Actual Result:
-- Wrong choice! try again.
-- The program continued running.
+
+Wrong choice! try again.
+
+The program kept running.
 
 Status: PASS
 
----
-
 Test Number: 24
-
 Description: [M1] Text entered at a numeric menu prompt.
 
 Input: Entered hello at the main menu's Enter Choice prompt.
 
-Expected Result: The program should reject the non-numeric input and continue running.
+Expected Result: Non-numeric input is rejected and the program keeps running.
 
 Actual Result:
-- Wrong choice! try again.
-- The program continued running.
+
+Wrong choice! try again.
+
+The program kept running.
 
 Status: PASS
-
----
 
 Test Number: 25
-
 Description: [M1] Department names containing spaces.
 
-Input: Selected menu option 6, entered Artificial Intelligence, and used College of Science as the parent.
+Input: Picked menu option 6, entered Artificial Intelligence, and set College of Science as the parent.
 
-Expected Result: The program should accept the full department name, including spaces, and add it successfully.
+Expected Result: The multi-word department name is accepted and added cleanly.
 
 Actual Result:
-- Department added successfully.
+
+Department added successfully.
 
 Status: PASS
-
----
 
 Test Number: 26
-
 Description: [M1] Reject a blank department name.
 
-Input: Selected menu option 6 and pressed Enter without entering a department name.
+Input: Picked menu option 6 and pressed Enter without typing a name.
 
-Expected Result: The program should reject the empty name and avoid adding it.
+Expected Result: The empty name is rejected and not added.
 
 Actual Result:
-- Department name cannot be empty.
+
+Department name cannot be empty.
 
 Status: PASS
-
----
 
 Test Number: 27
-
 Description: [M1] Repeat operations after an input error.
 
-Input:
-1. Selected option 6 and entered a blank department name.
-2. Selected option 7 and searched for University.
+Input: Picked option 6 with a blank name, then picked option 7 and searched for University.
 
-Expected Result: The program should recover from the invalid input, return to the main menu, and allow another operation.
+Expected Result: The program recovers from the blank input, returns to the menu, and runs the next lookup fine.
 
 Actual Result:
-- Department name cannot be empty.
-- The program returned to the main menu.
-- University was found successfully.
+
+Department name cannot be empty.
+
+Returned to the main menu cleanly.
+
+University came back in the search.
 
 Status: PASS
-
----
 
 Test Number: 28
-
 Description: [M1] Add a root department to an empty tree.
 
-Input: Emptied departments.txt, selected menu option 6, and entered University.
+Input: Emptied departments.txt, picked menu option 6, and entered University.
 
-Expected Result: The program should add the first department as the root without asking for a parent.
+Expected Result: University becomes the root without asking for a parent.
 
 Actual Result:
-- Root department added successfully.
-- No parent prompt was displayed.
+
+Root department added successfully.
+
+Did not prompt for a parent.
 
 Status: PASS
-
----
 
 Test Number: 29
-
 Description: [M1] Display a tree containing only the root.
 
-Input: Selected menu option 8 after adding University as the root.
+Input: Picked menu option 8 after adding University as the root.
 
-Expected Result: The program should display only the root department without errors.
+Expected Result: Only University is displayed, with no children or errors.
 
 Actual Result:
-- University.
-- No child departments were displayed.
+
+University.
+
+No child departments showed up.
 
 Status: PASS
 
----
-
 Test Number: 30
-
 Description: [M1] Check the hash table collision-counting functionality.
 
-Input: Checked the collision-counting code in HashTable.cpp and the facility-loading code in Manager.cpp.
+Input: Reviewed collision counting in HashTable.cpp and facility loading in Manager.cpp, then ran testdata/collision_case in Test 31.
 
-Expected Result: The program should check whether a bucket is already occupied before inserting a facility, update the collision counter when a collision occurs, and display the hash table capacity, number of entries, and total collisions after loading facilities.
+Expected Result: Occupied buckets increment the collision counter, and capacity, entry count, and collisions print after loading facilities.
 
 Actual Result:
-- The code checks whether a bucket is already occupied before inserting a facility.
-- The collision counter is updated when a collision occurs.
-- The hash table capacity, number of entries, and total collisions are displayed after loading facilities.
 
-Status: Code review completed. The separate collision test data directory and HASH-7 diagnostic still need to be tested.
+Checked bucket occupancy before inserting and incremented collisions on hit.
+
+Printed hash capacity, entry count, and collision count after loading.
+
+Verified end-to-end with testdata/collision_case in Test 31 (capacity 101, entries 11, collisions 1).
+
+Status: PASS
+
+Test Number: 31
+Description: [M1/Final] Hash table collision demonstration using a separate testdata directory and HASH-7 diagnostic.
+
+Input: Ran ./project2Final.exe testdata/collision_case with F033|Collision Test|Library|Library added alongside F001, then searched F001 and F033 via option 2.
+
+Expected Result: Loads from testdata/collision_case without touching data/, logs 11 entries and 1 collision, and finds both records.
+
+Actual Result:
+
+testdata/collision_case/buildings.txt: 7 accepted, 0 rejected.
+
+testdata/collision_case/connections.txt: 6 accepted, 0 rejected.
+
+facilities.txt: 11, 0 rejected (hash capacity 101, entries 11, collisions 1).
+
+Option 2 for F001 returned Main Reading Room | Library | Library.
+
+Option 2 for F033 returned Collision Test | Library | Library.
+
+Status: PASS
+
+Test Number: 32
+Description: [Final] Loading empty data files and verifying empty-state handling for facilities, hash table, and campus graph.
+
+Input: Ran ./project2Final.exe testdata/empty_case with 0-byte data files and tested options 1, 5, 16, and 17.
+
+Expected Result: Empty files load with 0 accepted and 0 rejected, and options 1, 5, 16, and 17 show empty-state messages without crashing or dividing by zero.
+
+Actual Result:
+
+testdata/empty_case/buildings.txt: 0 accepted, 0 rejected.
+
+testdata/empty_case/connections.txt: 0 accepted, 0 rejected.
+
+facilities.txt: 0 accepted, 0 rejected (File is empty).
+
+Options 1, 5, 16, and 17 showed empty-state messages and zero counts without crashing.
+
+Status: PASS
+
+Test Number: 33
+Description: [Final] Empty department file and empty department-tree operations.
+
+Input: Ran ./project2Final.exe testdata/empty_case with empty data files and tested options 11, 13, 14, and 15.
+
+Expected Result: departments.txt loads 0 accepted and 0 rejected, and hierarchy, postorder, level-order, and stats handle the empty tree cleanly.
+
+Actual Result:
+
+departments.txt: 0 accepted, 0 rejected.
+
+Options 11, 13, 14, and 15 all handled the empty tree without crashing.
+
+Option 15 reported empty-tree stats cleanly.
+
+Status: PASS
+
+Test Number: 34
+Description: [Final] Reject self-connections between buildings.
+
+Input: Created testdata/self_connection_case with Library and connection Library|Library, then ran ./project2Final.exe testdata/self_connection_case.
+
+Expected Result: Self-connection is rejected while the rest of the files keep loading.
+
+Actual Result:
+
+departments.txt: 0 accepted, 0 rejected.
+
+buildings.txt: 1 accepted, 0 rejected.
+
+Warning: Building Library cannot connect to itself.
+
+connections.txt: 0 accepted, 1 rejected.
+
+Reached the main menu without crashing.
+
+Status: PASS
+
+Test Number: 35
+Description: [Final] Reject duplicate department names differing only by capitalization.
+
+Input: Created testdata/duplicate_department_case with University, College of Engineering, Computer Science, and computer science, then ran ./project2Final.exe testdata/duplicate_department_case.
+
+Expected Result: "computer science" is rejected as a duplicate and the original Computer Science stays.
+
+Actual Result:
+
+Line 4: Duplicate department.
+
+departments.txt: 3 accepted, 1 rejected.
+
+Kept the original Computer Science entry and loaded other files fine.
+
+Status: PASS
+
+Test Number: 36
+Description: [Final] Handle extra whitespace in data files.
+
+Input: Created testdata/whitespace_case with leading and trailing spaces on buildings and connections, then ran ./project2Final.exe testdata/whitespace_case.
+
+Expected Result: Extra whitespace is trimmed and valid buildings and connections load.
+
+Actual Result:
+
+departments.txt: 0 accepted, 0 rejected.
+
+buildings.txt: 3 accepted, 0 rejected.
+
+connections.txt: 2 accepted, 0 rejected.
+
+facilities.txt: 0 accepted, 0 rejected.
+
+Valid records loaded cleanly despite extra spaces.
+
+Status: PASS
+
+Test Number: 37
+Description: [Final] Handle lowercase facility IDs in the data file.
+
+Input: Created testdata/lowercase_id_case with facility ID f001, ran ./project2Final.exe testdata/lowercase_id_case, and searched with F001 and f001.
+
+Expected Result: Lowercase facility ID loads and matches searches for either F001 or f001.
+
+Actual Result:
+
+facilities.txt: 1 accepted, 0 rejected.
+
+Searching F001 returned Lowercase Test Room | Library | Library.
+
+Searching f001 returned the same record after uppercasing input.
+
+Status: PASS
+
+Test Number: 38
+Description: [Final] Handle # inside a facility name.
+
+Input: Created testdata/hash_in_name_case with Room #101 Test, ran ./project2Final.exe testdata/hash_in_name_case, and tested ID and name searches.
+
+Expected Result: # stays intact in the facility name during loading and ID lookup.
+
+Actual Result:
+
+facilities.txt: 1 accepted, 0 rejected.
+
+Searching ID F900 returned Room #101 Test | Library | Library with # intact.
+
+Name search for Room #101 Test returned Invalid format.
+
+Status: PASS
+
+Test Number: 39
+Description: [Final] Handle duplicate facility names.
+
+Input: Created testdata/duplicate_facility_name_case with two Study Room facilities under different IDs and buildings, then ran ./project2Final.exe testdata/duplicate_facility_name_case and searched Study Room.
+
+Expected Result: Both records load and both show up when searching Study Room.
+
+Actual Result:
+
+facilities.txt: 2 accepted, 0 rejected.
+
+Searching Study Room returned both F901 and F902 with their buildings and categories.
+
+Matches: 2.
+
+Status: PASS
+
+Test Number: 40
+Description: [Final] Perform case-insensitive facility name searches.
+
+Input: Used testdata/duplicate_facility_name_case and searched study room in lowercase.
+
+Expected Result: Case-insensitive name search matches both facilities with their original casing.
+
+Actual Result:
+
+Searching study room returned F901 and F902.
+
+Both displayed with their original casing.
+
+Status: PASS
+
+Test Number: 41
+Description: [Final] Handle searches for nonexistent facility names.
+
+Input: Used testdata/duplicate_facility_name_case and searched Nonexistent Room.
+
+Expected Result: Displays a not-found message without errors.
+
+Actual Result:
+
+Searching Nonexistent Room returned Not found..
+
+Handled the miss cleanly.
+
+Status: PASS
+
+Test Number: 42
+Description: [Final] Search facilities by category.
+
+Input: Used testdata/duplicate_facility_name_case and searched category Study.
+
+Expected Result: Returns all facilities in the Study category.
+
+Actual Result:
+
+Searching category Study returned F901 and F902 with building and category details.
+
+Matched both records.
+
+Status: PASS
+
+Test Number: 43
+Description: [Final] Handle searches for nonexistent facility categories.
+
+Input: Used testdata/duplicate_facility_name_case and searched category Laboratory.
+
+Expected Result: Displays a not-found message for an unmatched category.
+
+Actual Result:
+
+Searching category Laboratory returned Not found..
+
+Handled the miss cleanly.
+
+Status: PASS
+
+Test Number: 44
+Description: [Final] Perform case-insensitive facility category searches.
+
+Input: Used testdata/duplicate_facility_name_case and searched category study in lowercase.
+
+Expected Result: Matches Study facilities regardless of input casing and preserves Study.
+
+Actual Result:
+
+Searching category study returned F901 and F902.
+
+Kept category casing as Study and matched both facilities.
+
+Status: PASS
+
+Test Number: 45
+Description: [Final] Find the shortest path from a building to itself.
+
+Input: Used the sample campus data, selected option 8, and entered Library for both start and destination.
+
+Expected Result: Returns just Library with 0 connections.
+
+Actual Result:
+
+Shortest path: Library.
+
+Number of connections: 0.
+
+Handled same start and destination cleanly.
+
+Status: PASS
+
+Test Number: 46
+Description: [Final] Handle an unknown starting building in shortest-path search.
+
+Input: Used the sample campus data, selected option 8, entered Myhouse as start, and entered Library as destination.
+
+Expected Result: Flags that the starting building is not in the graph.
+
+Actual Result:
+
+Displayed: Node : Myhouse Does not exist in the current Graph. please try again.
+
+Caught the missing start building.
+
+Status: PASS
+
+Test Number: 47
+Description: [Final] Handle an unknown destination building in shortest-path search.
+
+Input: Used the sample campus data, selected option 8, entered Library as start, and entered Myhouse as destination.
+
+Expected Result: Flags that the destination building is not in the graph.
+
+Actual Result:
+
+Displayed: Node : Myhouse Does not exist in the current Graph. please try again.
+
+Caught the missing destination building.
+
+Status: PASS
+
+Test Number: 48
+Description: [Final] Find the shortest path between disconnected buildings.
+
+Input: Used the sample campus data, selected option 8, entered Library as start, and entered Observatory as destination.
+
+Expected Result: Reports that no path exists between the two buildings.
+
+Actual Result:
+
+Displayed: No path exists between Library and Observatory..
+
+Caught the disconnected pair.
+
+Status: PASS
+
+Test Number: 49
+Description: [Final] Handle multiple equally short routes in shortest-path search.
+
+Input: Used the sample campus data, selected option 8, entered Library as start, and entered Gym as destination.
+
+Expected Result: Picks one of the shortest paths with 2 connections.
+
+Actual Result:
+
+Selected path: Library -> Student Union -> Gym.
+
+Number of connections: 2.
+
+Picked a 2-hop route based on neighbor insertion order.
+
+Status: PASS
+
+Test Number: 50
+Description: [Final] Verify postorder traversal of the department tree.
+
+Input: Ran ./project2Final.exe data with sample data and picked option 13.
+
+Expected Result: Prints children before their parent in postorder.
+
+Actual Result:
+
+Computer Science
+
+Electrical Engineering
+
+College of Engineering
+
+Mathematics
+
+Physics
+
+College of Science
+
+University
+
+Matched the postorder sequence.
+
+Status: PASS
+
+Test Number: 51
+Description: [Final] Verify level-order traversal of the department tree.
+
+Input: Ran ./project2Final.exe data with sample data and picked option 14.
+
+Expected Result: Prints root first, then each level left to right.
+
+Actual Result:
+
+University
+
+College of Engineering
+
+College of Science
+
+Computer Science
+
+Electrical Engineering
+
+Mathematics
+
+Physics
+
+Matched the level-order sequence.
+
+Status: PASS
+
+Test Number: 52
+Description: [Final] Verify department tree statistics.
+
+Input: Ran ./project2Final.exe data with sample data and picked option 15.
+
+Expected Result: Reports total departments, leaf count, and tree height accurately.
+
+Actual Result:
+
+Total departments: 7.
+
+Number of leaves: 4.
+
+Tree height: 2.
+
+All counts matched.
+
+Status: PASS
+
+Test Number: 53
+Description: [Final] Verify facility category report.
+
+Input: Ran ./project2Final.exe data with sample data and picked option 16.
+
+Expected Result: Groups facilities by category with counts, percentages, and total count.
+
+Actual Result:
+
+Library: 2 (20.0%).
+
+Tutoring Center: 1 (10.0%).
+
+Student Services Office: 1 (10.0%).
+
+Computer Lab: 2 (20.0%).
+
+Classroom: 3 (30.0%).
+
+Recreation: 1 (10.0%).
+
+Total: 10 facilities (100.0%).
+
+Counts and percentages all matched.
+
+Status: PASS
+
+Test Number: 54
+Description: [Final] Verify graph connectivity report.
+
+Input: Ran ./project2Final.exe data with sample data and picked option 17.
+
+Expected Result: Reports building count, connection count, isolated buildings, highest degree, and connected components.
+
+Actual Result:
+
+Total buildings: 7.
+
+Total connections: 6.
+
+Isolated buildings: Observatory.
+
+Highest degree (3): Student Union.
+
+Connected components: 2.
+
+All stats matched.
+
+Status: PASS
+
+Test Number: 55
+Description: [Final] Handle an empty facility category report.
+
+Input: Created testdata/empty_category_report_case with an empty facilities.txt, ran ./project2Final.exe testdata/empty_category_report_case, and picked option 16.
+
+Expected Result: Handles empty facilities cleanly without crashing or bad percentages.
+
+Actual Result:
+
+facilities.txt: 0 accepted, 0 rejected.
+
+Displayed: No facilities are available..
+
+Total: 0, no crash or bad percentage.
+
+Status: PASS
+
+Test Number: 56
+Description: [Final] Handle an empty graph connectivity report.
+
+Input: Created testdata/empty_graph_report_case with empty data files, ran ./project2Final.exe testdata/empty_graph_report_case, and picked option 17.
+
+Expected Result: Detects there is no graph data and shows a clear message without crashing.
+
+Actual Result:
+
+buildings.txt: 0 accepted, 0 rejected.
+
+connections.txt: 0 accepted, 0 rejected.
+
+Displayed: This graph is currently emty, please load graph data and try again!.
+
+Returned to the main menu cleanly.
+
+Status: PASS
+
+Test Number: 57
+Description: [Final] Case-insensitive category grouping and percentage calculation.
+
+Input: Loaded F910|Room One|Library|Study, F911|Room Two|Library|study, and F912|Room Three|Library|STUDY, then picked option 16.
+
+Expected Result: Groups all three under Study with count 3 and 100.0%.
+
+Actual Result:
+
+Grouped all three under Study.
+
+Count: 3, percentage: 100.0%, total: 3 (100.0%).
+
+Floating-point 100.0 avoided integer division issues.
+
+Status: PASS
+
+Test Number: 58
+Description: [Final] Facility category report with uneven category counts.
+
+Input: Loaded 1 Study, 2 Computer Lab, and 4 Classroom facilities, then picked option 16.
+
+Expected Result: Reports 14.3%, 28.6%, and 57.1% totaling 7 facilities (100.0%).
+
+Actual Result:
+
+Study: 1 (14.3%).
+
+Computer Lab: 2 (28.6%).
+
+Classroom: 4 (57.1%).
+
+Total: 7 (100.0%).
+
+Status: PASS
+
+Test Number: 59
+Description: [Final] Reject facility records with an empty building name.
+
+Input: Loaded F930|Study Room||Study and F931|Computer Room|Library|Computer Lab, then picked option 1.
+
+Expected Result: Rejects F930 for missing building name, keeps F931, and shows only F931 in option 1.
+
+Actual Result:
+
+Rejected F930 as malformed data.
+
+Accepted F931.
+
+Option 1 listed only F931 | Computer Room | Library | Computer Lab.
+
+Status: PASS
+
+Test Number: 60
+Description: [Final] Tied highest degree in graph connectivity report.
+
+Input: Created testdata/tie_degree_case with buildings A, B, C, D, E and connections A|B, A|C, B|D, C|E, ran ./project2Final.exe testdata/tie_degree_case, and picked option 17.
+
+Expected Result: Reports the tied max degree and lists all tied buildings without crashing.
+
+Actual Result:
+
+Total buildings: 5.
+
+Total connections: 4.
+
+Isolated buildings: None.
+
+Highest degree (2): A, B, C.
+
+Connected components: 1.
+
+Status: PASS
+
+Test Number: 61
+Description: [Final] Reject facility records with an empty facility ID or empty facility name.
+
+Input: Created testdata/empty_facility_fields_case with |Empty ID Room|Library|Study, F940||Library|Study, and F941|Valid Room|Library|Study, then ran ./project2Final.exe testdata/empty_facility_fields_case and checked option 1.
+
+Expected Result: Rejects both malformed rows and leaves only F941 in the list.
+
+Actual Result:
+
+Line 1: Reason: malformed line.
+
+Line 2: Reason: malformed line.
+
+facilities.txt: 1, 0 rejected (hash capacity 101, entries 1, collisions 0).
+
+Option 1 showed only F941 | Valid Room | Library | Study.
+
+Status: PASS
+
+Test Number: 62
+Description: [Final] Reject facility records with an empty category field.
+
+Input: Updated testdata/empty_facility_fields_case/facilities.txt with F942|Missing Category Room|Library| and F941|Valid Room|Library|Study, ran ./project2Final.exe testdata/empty_facility_fields_case, and picked option 1.
+
+Expected Result: Rejects F942 for missing category and keeps only F941.
+
+Actual Result:
+
+Rejected F942 as malformed data.
+
+Accepted F941.
+
+Option 1 showed only F941 | Valid Room | Library | Study.
+
+Status: PASS
+
+Test Number: 63
+Description: [Final] Interactive runtime addition of a valid new record.
+
+Input: Ran ./project2Final.exe data, picked option 9 (Add department), added Cybersecurity under College of Engineering, then searched it via option 10.
+
+Expected Result: Adds Cybersecurity in memory with College of Engineering as parent and finds it in option 10.
+
+Actual Result:
+
+Added Cybersecurity under College of Engineering.
+
+Option 10 returned Department: Cybersecurity, Parent: College of Engineering, Direct children: 0, Depth: 2.
+
+Status: PASS
+
+Test Number: 64
+Description: [Final] Reject duplicate or invalid input during interactive runtime addition.
+
+Input: Ran ./project2Final.exe data, picked option 9 (Add department), and tried adding existing department Computer Science.
+
+Expected Result: Rejects the duplicate cleanly, leaves existing data untouched, and returns to the menu.
+
+Actual Result:
+
+Displayed: Department already exists..
+
+Did not add a duplicate and returned to the main menu cleanly.
+
+Status: PASS

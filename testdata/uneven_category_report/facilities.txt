@@ -1,0 +1,7 @@
+F920|Room One|Library|Study
+F921|Room Two|Library|Computer Lab
+F922|Room Three|Library|Computer Lab
+F923|Room Four|Library|Classroom
+F924|Room Five|Library|Classroom
+F925|Room Six|Library|Classroom
+F926|Room Seven|Library|Classroom

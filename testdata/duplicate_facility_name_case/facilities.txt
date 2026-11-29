@@ -1,0 +1,2 @@
+F901|Study Room|Library|Study
+F902|Study Room|Student Union|Study

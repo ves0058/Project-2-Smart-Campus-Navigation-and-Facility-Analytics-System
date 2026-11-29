@@ -31,8 +31,9 @@ bool DepartmentTree::isEmpty() const {
     return root == nullptr;
 }
 // This function loads departments from the department file provided
-void DepartmentTree::loadFromFile() {
-    ifstream inputFile("data/departments.txt");
+void DepartmentTree::loadFromFile(const string& dataDirectory)  {
+    string filePath = dataDirectory + "/departments.txt";
+    ifstream inputFile(filePath);
 
     if (!inputFile.is_open()) {
         cout << "Error opening departments.txt\n";
@@ -190,10 +191,8 @@ void DepartmentTree::loadFromFile() {
         accepted++;
     }
     inputFile.close();
-
-    cout << "\nDepartment file loaded.\n";
-    cout << "Accepted: " << accepted << "\n";
-    cout << "Rejected: " << rejected << "\n";
+    cout << filePath << ": " << accepted
+     << " accepted, " << rejected << " rejected\n";
 }
 // This function adds a department using user input
 void DepartmentTree::addDepartment() {
@@ -364,7 +363,7 @@ void DepartmentTree::displayHierarchy() {
         cout << "No departments are loaded.\n";
         return;
     }
-    stack<pair<DepartmentNode*, int>> nodes;
+    stack<pair<DepartmentNode*, int> > nodes;
 
     nodes.push(make_pair(root, 0));
 

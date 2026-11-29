@@ -22,7 +22,7 @@ public:
 
     bool isEmpty() const; // This checks if the tree is empty 
 
-    void loadFromFile(); // Loads departments from the files provided
+    void loadFromFile(const string& dataDirectory); // Loads departments from the files provided
     void addDepartment(); // Adds a new department
     void searchDepartment(); // Searches for a department
     void displayHierarchy(); // Displays the department hierarchy

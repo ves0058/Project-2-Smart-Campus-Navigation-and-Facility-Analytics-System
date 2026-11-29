@@ -288,7 +288,7 @@ void HashTable::categoryReport()
 	}
 
 	int total = DSA_size;
-	double part = 100 / DSA_size;
+	double part = 100.0 / DSA_size;
 
 	vector<string>::iterator iter;
 	vector<Facility>::iterator it;

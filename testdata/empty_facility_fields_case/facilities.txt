@@ -1,0 +1,2 @@
+F942|Missing Category Room|Library|
+F941|Valid Room|Library|Study
