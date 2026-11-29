@@ -62,4 +62,4 @@ test_results.txt
 
 To compile, write: 
 1) make
-2) ./project2Milestone.exe
+2) ./project2Final.exe
