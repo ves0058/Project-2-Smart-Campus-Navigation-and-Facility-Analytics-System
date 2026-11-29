@@ -46,8 +46,7 @@ int main()
                 case 4:
                     manager.searchFacilityByCategory();
                     break;
-
-                 case 5:
+                case 5:
                     graph.viewBuildingsandConnection();
                     break;
                 case 6:
@@ -56,12 +55,30 @@ int main()
                 case 7:
                     graph.bfs();
                     break;
-				 case 8:
+				case 8:
 			 	    graph.shortestPath();
 				 	break;
-				// case 9:
-				// 	department.preorderTraversal();
-				// 	break;
+				case 9:
+				 	department.addDepartment();
+				 	break;
+				case 10:
+					department.searchDepartment();
+					break;
+				case 11:
+					department.displayHierarchy();
+					break;
+				case 12:
+					department.preorderTraversal();
+					break;
+				case 13:
+					department.postorderTraversal();
+					break;
+				case 14:
+					department.levelorderTraversal();
+					break;
+				case 15:
+					department.departmentStatistics();
+					break;
                 case 16:
                     manager.report();
                     break;
