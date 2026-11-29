@@ -1,2 +1,0 @@
-F930|Study Room||Study
-F931|Computer Room|Library|Computer Lab

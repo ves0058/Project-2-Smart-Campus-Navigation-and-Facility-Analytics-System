@@ -1,2 +1,0 @@
-F940|Study Room|Library|
-F941|Computer Room|Library|Computer Lab

@@ -1,4 +1,0 @@
-University|None
-College of Engineering|University
-Computer Science|College of Engineering
-computer science|College of Engineering
