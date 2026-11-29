@@ -200,11 +200,17 @@ Description:
 
 Tree Class: DepartmentTree class manages the campus departments and stores the names of their relationships within the hierarchy
 
-Tree Structure: Implemented a general tree where each DepartmentNode stores a department name, a pointer to its parent node, and a vector of pointers to its child nodes. Allows departments to have multiple child departments.
+Tree Structure: Implemented a general tree where each DepartmentNode stores a department name, a pointer to its parent node, and a vector of pointers to its child nodes. Allows departments to have multiple child departments. 
 
-Insertion and Search Functions: addDepartment() adds a new department under existing parent nodes and checks for duplicate or invalid names. Implemented searchDepartment() to find departments and display their parent, number of direct children, and depth. 
+Insertion and Search Functions: addDepartment() adds a new department under existing parent nodes and checks for duplicate or invalid names. Implemented searchDepartment() to find departments and display their parent, number of direct children, and depth.
 
-Tree Traversal: Implemented displayHierarchy() to display the department structure with indentation and preorderTraversal() to visit each parent before the children. Utilizes a stack for iterative traversal.
+Tree Display and Traversal: 
+- displayHierarchy(): Displays the department hierarchy with indentation to show each department's level. It uses a stack to process nodes iteratively and pushes children in reverse order so they display in their     original insertion order.
+- preorderTraversal(): Visits and displays each department before visiting its children. It uses a stack for iterative traversal.
+- postorderTraversal(): Visits and displays child departments before their parent. It uses two stacks to produce the postorder sequence.
+- levelorderTraversal(): Visits and displays departments one level at a time, using a queue.
+
+Department Statistics: Using departmentStatistics(), it displays the total number of departments, along with the number of departments with no children and the tree height. It works by using a iterative stack and stores each node with its depth. The root depth is 0, so the reported height is the greatest node depth.  
 
 Time Complexity: 
 -> isEmpty(): O(1)
@@ -213,6 +219,9 @@ Time Complexity:
 -> searchDepartment(): O(n)
 -> displayHierarchy(): O(n)
 -> preorderTraversal(): O(n)
+-> postorderTraversal(): O(n) 
+-> levelorderTraversal(): O(n) 
+-> departmentStatistics(): O(n) 
 -> Destructor: O(n)
 
 Space Complexity: O(n) for storing the tree. The traversal and search operations can use additional O(n) space for their stacks
